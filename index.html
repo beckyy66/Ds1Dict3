@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS1 Dictation 3 • Last Minute Rescue — 默書發音與串字練習板</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #263349;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --err: #ef4444;
+      --err-bg: rgba(239, 68, 68, 0.16);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f1f5f9;
+        --surface: #ffffff;
+        --surface-2: #f8fafc;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #cbd5e1;
+        --accent: #0284c7;
+        --accent-2: #4f46e5;
+        --ok: #16a34a;
+        --ok-bg: rgba(22, 163, 74, 0.12);
+        --err: #dc2626;
+        --err-bg: rgba(220, 38, 38, 0.12);
+        --warn: #d97706;
+        --warn-bg: rgba(217, 119, 6, 0.12);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px 14px 64px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent-2);
+      color: #ffffff;
+      border-color: var(--accent-2);
+    }
+
+    button.stop-btn {
+      background: var(--err-bg);
+      color: var(--err);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    button.small-btn {
+      padding: 6px 10px;
+      font-size: 0.84rem;
+    }
+
+    .score-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .score-box {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+    }
+
+    .section-desc {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 440px) {
+      .word-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .word-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .word-card.is-correct {
+      border-color: var(--ok);
+      box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.25);
+    }
+
+    .word-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .word-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .word-display {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .hidden-word-mask {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .ipa {
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .meaning-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .meaning {
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .syllables-direct {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      color: var(--accent-2);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .tip-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 7px 10px;
+      border-left: 3px solid var(--warn);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .spell-input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .spell-input:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .feedback {
+      font-size: 0.86rem;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .feedback.err {
+      background: var(--err-bg);
+      color: var(--text);
+    }
+
+    .feedback.hint {
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-weight: 600;
+    }
+
+    .char-bad {
+      color: var(--err);
+      font-weight: 800;
+      text-decoration: underline;
+      background: rgba(239, 68, 68, 0.14);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .char-ok {
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .sentence-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sentence-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sentence-en {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .sentence-zh {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hide-english .word-display,
+    .hide-english .ipa,
+    .hide-english .sentence-en {
+      display: none !important;
+    }
+
+    .hide-english .hidden-word-mask {
+      display: inline-block;
+    }
+
+    body:not(.hide-english) .hidden-word-mask {
+      display: none;
+    }
+
+    .hide-chinese .meaning-box,
+    .hide-chinese .sentence-zh {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-card">
+      <div class="top-row">
+        <div>
+          <div class="badge">DS1 Dictation 3 • Last Minute Rescue</div>
+          <h1>默書發音與串字練習板</h1>
+        </div>
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span id="voiceStatus">語音就緒</span>
+        </div>
+      </div>
+
+      <div class="controls-group">
+        <button id="accentEn" class="active" onclick="setAccent('en-GB')">🇬🇧 英國口音</button>
+        <button id="accentUs" onclick="setAccent('en-US')">🇺🇸 美國口音</button>
+      </div>
+
+      <div class="controls-group">
+        <button id="rate05" onclick="setRate(0.5)">🐢 超慢 0.5x</button>
+        <button id="rate07" onclick="setRate(0.7)">🚶 慢速 0.7x</button>
+        <button id="rate10" class="active" onclick="setRate(1.0)">▶️ 正常 1.0x</button>
+        <button id="seqBtn" class="primary" onclick="playSequence()">📢 順序朗讀生字</button>
+        <button id="stopBtn" class="stop-btn" onclick="stopSpeech()">⏹ 停止</button>
+      </div>
+
+      <div class="controls-group">
+        <button id="toggleEnBtn" onclick="toggleHideEnglish()">👁️ 隱藏英文串法（聽寫模式）</button>
+        <button id="toggleZhBtn" onclick="toggleHideChinese()">🙈 隱藏中文解釋</button>
+      </div>
+
+      <div class="score-bar">
+        <div id="scoreBox" class="score-box">🏆 串字得分：0 / 16</div>
+        <button onclick="resetQuiz()">🔄 重設測驗</button>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2 class="section-title">A. Vocabulary 生字表與串字測驗 (1–16)</h2>
+      <p class="section-desc">
+        撳「🔊 朗讀」聽發音，中文解釋下面已直接列出拆音分塊方便跟住記；打字後按「✓ 核對」（或 Enter）即時批改！
+      </p>
+      <div id="vocabList" class="word-grid"></div>
+    </div>
+
+    <div class="section-card">
+      <h2 class="section-title">B. Paragraph 段落逐句朗讀</h2>
+      <p class="section-desc">可逐句跟讀，或按下方按鈕一次過聽完整段文章。</p>
+      <div class="controls-group" style="margin-top:0; margin-bottom:14px;">
+        <button class="primary" onclick="playAllParagraph()">🎧 朗讀整段 Paragraph</button>
+      </div>
+      <div id="paragraphList"></div>
+    </div>
+  </div>
+
+  <script>
+    const vocabData = [
+      {
+        num: 1,
+        word: "reluctantly",
+        ipa: "/rɪˈlʌktəntli/",
+        syllables: "re - luc - tant - ly",
+        meaning: "不情願地、勉強地",
+        tip: "拆做 re + luc + tant + ly，留意係 -ant 而唔係 -ent。"
+      },
+      {
+        num: 2,
+        word: "immediately",
+        ipa: "/ɪˈmiːdiətli/",
+        syllables: "im - me - di - ate - ly",
+        meaning: "立即、馬上",
+        tip: "留意中間有雙寫 mm，ate 尾唔好漏 e，再加 -ly。"
+      },
+      {
+        num: 3,
+        word: "neighbour",
+        ipa: "/ˈneɪbə(r)/",
+        syllables: "neigh - bour",
+        meaning: "鄰居",
+        tip: "易錯位：neigh 入面係 ei（e 喺 i 前面），結尾係英式 -our。"
+      },
+      {
+        num: 4,
+        word: "emergency",
+        ipa: "/ɪˈmɜːdʒənsi/",
+        syllables: "e - mer - gen - cy",
+        meaning: "緊急情況、急事",
+        tip: "拆開 e + mer + gen + cy，字尾係 -cy 而唔係 -sy。"
+      },
+      {
+        num: 5,
+        word: "rescue",
+        ipa: "/ˈreskjuː/",
+        syllables: "res - cue",
+        meaning: "拯救、營救",
+        tip: "前半 res 加 cue，記住最尾有個唔發音嘅 e。"
+      },
+      {
+        num: 6,
+        word: "disaster",
+        ipa: "/dɪˈzɑːstə(r)/",
+        syllables: "di - sas - ter",
+        meaning: "災難、災害",
+        tip: "拆做 di + sas + ter，中間係 sas。"
+      },
+      {
+        num: 7,
+        word: "evacuate",
+        ipa: "/ɪˈvækjueɪt/",
+        syllables: "e - vac - u - ate",
+        meaning: "撤離、疏散",
+        tip: "留意 vac 後面有個獨立嘅 u，再接 ate。"
+      },
+      {
+        num: 8,
+        word: "shelter",
+        ipa: "/ˈʃeltə(r)/",
+        syllables: "shel - ter",
+        meaning: "庇護所、遮蔽處",
+        tip: "好清晰嘅兩截：shel + ter，跟讀音拼就啱。"
+      },
+      {
+        num: 9,
+        word: "supplies",
+        ipa: "/səˈplaɪz/",
+        syllables: "sup - plies",
+        meaning: "物資、補給品",
+        tip: "原字 supply 變眾數時，將尾嘅 y 改做 ies。"
+      },
+      {
+        num: 10,
+        word: "survive",
+        ipa: "/səˈvaɪv/",
+        syllables: "sur - vive",
+        meaning: "生存、生還、挺過",
+        tip: "前半係 sur（唔好寫做 ser），後半 vive 尾有 e。"
+      },
+      {
+        num: 11,
+        word: "injuries",
+        ipa: "/ˈɪndʒəriz/",
+        syllables: "in - ju - ries",
+        meaning: "傷勢、傷害",
+        tip: "原字 injury 變眾數時，同樣係 y 改做 ies。"
+      },
+      {
+        num: 12,
+        word: "authority",
+        ipa: "/ɔːˈθɒrəti/",
+        syllables: "au - thor - i - ty",
+        meaning: "當局、官方機構、權威",
+        tip: "開頭 au + thor（似雷神 Thor）+ i + ty。"
+      },
+      {
+        num: 13,
+        word: "warning",
+        ipa: "/ˈwɔːnɪŋ/",
+        syllables: "warn - ing",
+        meaning: "警告、警報",
+        tip: "易錯位：warn 入面係 ar 而唔係 or，後面加 -ing。"
+      },
+      {
+        num: 14,
+        word: "prepare",
+        ipa: "/prɪˈpeə(r)/",
+        syllables: "pre - pare",
+        meaning: "準備、預備",
+        tip: "拆做 pre + pare，最尾有 e。"
+      },
+      {
+        num: 15,
+        word: "calm",
+        ipa: "/kɑːm/",
+        syllables: "calm",
+        meaning: "冷靜的、平靜的",
+        tip: "易錯位：中間個 l 唔發音，但串字一定要寫出嚟。"
+      },
+      {
+        num: 16,
+        word: "safe",
+        ipa: "/seɪf/",
+        syllables: "safe",
+        meaning: "安全的、平安的",
+        tip: "短字一截，記住尾有個唔發音嘅 e。"
+      }
+    ];
+
+    const paragraphData = [
+      {
+        en: "When the storm warning was issued, the authority told residents to prepare emergency supplies and stay calm.",
+        zh: "當風暴警告發出時，當局提醒居民準備應急物資並保持冷靜。"
+      },
+      {
+        en: "Although some villagers reluctantly left their homes, they evacuated immediately when floodwater rose.",
+        zh: "雖然部分村民不情願地離開家園，但當洪水上漲時他們立即撤離。"
+      },
+      {
+        en: "A neighbour helped carry an injured child to a safe shelter before the rescue team arrived.",
+        zh: "在救援隊抵達前，一位鄰居幫忙把一名受傷的孩子帶到安全的庇護所。"
+      },
+      {
+        en: "With few serious injuries, everyone managed to survive the disaster.",
+        zh: "在只有少數嚴重傷勢的情況下，大家都設法在這場災難中生還。"
+      }
+    ];
+
+    let currentAccent = "en-GB";
+    let currentRate = 1.0;
+    let isStopped = false;
+    const correctSet = new Set();
+
+    function setAccent(lang) {
+      currentAccent = lang;
+      document.getElementById("accentEn").classList.toggle("active", lang === "en-GB");
+      document.getElementById("accentUs").classList.toggle("active", lang === "en-US");
+    }
+
+    function setRate(rate) {
+      currentRate = rate;
+      document.getElementById("rate05").classList.toggle("active", rate === 0.5);
+      document.getElementById("rate07").classList.toggle("active", rate === 0.7);
+      document.getElementById("rate10").classList.toggle("active", rate === 1.0);
+    }
+
+    function toggleHideEnglish() {
+      document.body.classList.toggle("hide-english");
+      const btn = document.getElementById("toggleEnBtn");
+      const active = document.body.classList.contains("hide-english");
+      btn.classList.toggle("active", active);
+      btn.textContent = active ? "👁️ 顯示英文串法" : "👁️ 隱藏英文串法（聽寫模式）";
+    }
+
+    function toggleHideChinese() {
+      document.body.classList.toggle("hide-chinese");
+      const btn = document.getElementById("toggleZhBtn");
+      const active = document.body.classList.contains("hide-chinese");
+      btn.classList.toggle("active", active);
+      btn.textContent = active ? "🙈 顯示中文解釋" : "🙈 隱藏中文解釋";
+    }
+
+    function stopSpeech() {
+      isStopped = true;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.getElementById("voiceStatus").textContent = "已停止朗讀";
+    }
+
+    function speakText(text) {
+      return new Promise((resolve) => {
+        if (!("speechSynthesis" in window)) {
+          document.getElementById("voiceStatus").textContent = "此瀏覽器不支援語音朗讀";
+          resolve();
+          return;
+        }
+        isStopped = false;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = currentAccent;
+        utter.rate = currentRate;
+
+        const voices = window.speechSynthesis.getVoices();
+        if (voices && voices.length > 0) {
+          const matched =
+            voices.find((v) => v.lang === currentAccent) ||
+            voices.find((v) => v.lang.startsWith(currentAccent.slice(0, 2)));
+          if (matched) utter.voice = matched;
+        }
+
+        document.getElementById("voiceStatus").textContent = `朗讀中 (${currentRate}x)`;
+        utter.onend = () => {
+          document.getElementById("voiceStatus").textContent = "語音就緒";
+          resolve();
+        };
+        utter.onerror = () => {
+          document.getElementById("voiceStatus").textContent = "語音就緒";
+          resolve();
+        };
+        window.speechSynthesis.speak(utter);
+      });
+    }
+
+    async function playSequence() {
+      isStopped = false;
+      for (const item of vocabData) {
+        if (isStopped) break;
+        await speakText(item.word);
+        if (isStopped) break;
+        await new Promise((r) => setTimeout(r, 700));
+      }
+      if (!isStopped) {
+        document.getElementById("voiceStatus").textContent = "語音就緒";
+      }
+    }
+
+    async function playAllParagraph() {
+      isStopped = false;
+      for (const s of paragraphData) {
+        if (isStopped) break;
+        await speakText(s.en);
+        if (isStopped) break;
+        await new Promise((r) => setTimeout(r, 450));
+      }
+      if (!isStopped) {
+        document.getElementById("voiceStatus").textContent = "語音就緒";
+      }
+    }
+
+    function updateScore() {
+      document.getElementById("scoreBox").textContent = `🏆 串字得分：${correctSet.size} / ${vocabData.length}`;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildDiffHtml(guess, target) {
+      const maxLen = Math.max(guess.length, target.length);
+      let out = "";
+      for (let i = 0; i < maxLen; i++) {
+        const g = guess[i] || "";
+        const t = target[i] || "";
+        if (g.toLowerCase() === t.toLowerCase() && g !== "") {
+          out += `<span class="char-ok">${escapeHtml(g)}</span>`;
+        } else {
+          out += `<span class="char-bad">${escapeHtml(g || "_")}</span>`;
+        }
+      }
+      return out;
+    }
+
+    function checkSpelling(index) {
+      const item = vocabData[index];
+      const input = document.getElementById(`input-${index}`);
+      const fb = document.getElementById(`fb-${index}`);
+      const card = document.getElementById(`card-${index}`);
+      const userVal = input.value.trim();
+
+      fb.className = "feedback show";
+      if (!userVal) {
+        fb.classList.add("hint");
+        fb.textContent = "請先輸入英文串法再按核對。";
+        return;
+      }
+
+      if (userVal.toLowerCase() === item.word.toLowerCase()) {
+        fb.classList.add("ok");
+        fb.textContent = `✅ 答啱咗！正確串法係 ${item.word}`;
+        card.classList.add("is-correct");
+        correctSet.add(index);
+        updateScore();
+      } else {
+        fb.classList.add("err");
+        fb.innerHTML = `❌ 未完全啱：你的輸入 <strong>${buildDiffHtml(userVal, item.word)}</strong> ｜ 正確串法：<strong>${escapeHtml(item.word)}</strong>`;
+      }
+    }
+
+    function giveHint(index) {
+      const item = vocabData[index];
+      const input = document.getElementById(`input-${index}`);
+      const fb = document.getElementById(`fb-${index}`);
+      const currentLen = input.value.trim().length;
+      const nextLen = Math.min(item.word.length, Math.max(1, currentLen + 1));
+      const prefix = item.word.slice(0, nextLen);
+
+      input.value = prefix;
+      input.focus();
+      fb.className = "feedback show hint";
+      fb.textContent = `💡 首 ${nextLen} 個字母提示：${prefix}（共 ${item.word.length} 個字母）`;
+    }
+
+    function resetQuiz() {
+      correctSet.clear();
+      updateScore();
+      vocabData.forEach((_, idx) => {
+        const input = document.getElementById(`input-${idx}`);
+        const fb = document.getElementById(`fb-${idx}`);
+        const card = document.getElementById(`card-${idx}`);
+        if (input) input.value = "";
+        if (fb) {
+          fb.className = "feedback";
+          fb.innerHTML = "";
+        }
+        if (card) card.classList.remove("is-correct");
+      });
+    }
+
+    function renderVocab() {
+      const container = document.getElementById("vocabList");
+      container.innerHTML = vocabData
+        .map(
+          (item, idx) => `
+          <div id="card-${idx}" class="word-card">
+            <div class="word-top">
+              <span class="word-num">#${item.num}</span>
+              <button class="small-btn" onclick="speakText('${item.word.replace(/'/g, "\'")}')">🔊 朗讀</button>
+            </div>
+            <div>
+              <div class="word-display">${escapeHtml(item.word)}</div>
+              <span class="hidden-word-mask">已隱藏英文串法（聽完請打字）</span>
+              <div class="ipa">${escapeHtml(item.ipa)}</div>
+            </div>
+            <div class="meaning-box">
+              <div class="meaning">${escapeHtml(item.meaning)}</div>
+              <div class="syllables-direct">拆音：${escapeHtml(item.syllables)}</div>
+            </div>
+            <div class="tip-text">${escapeHtml(item.tip)}</div>
+            <div class="input-row">
+              <input
+                id="input-${idx}"
+                class="spell-input"
+                type="text"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="輸入英文串法..."
+                onkeydown="if(event.key==='Enter') checkSpelling(${idx})"
+              />
+              <button class="small-btn primary" onclick="checkSpelling(${idx})">✓ 核對</button>
+              <button class="small-btn" onclick="giveHint(${idx})" title="提示首字母">💡 提示</button>
+            </div>
+            <div id="fb-${idx}" class="feedback"></div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderParagraph() {
+      const container = document.getElementById("paragraphList");
+      container.innerHTML = paragraphData
+        .map(
+          (s, idx) => `
+          <div class="sentence-item">
+            <div class="sentence-head">
+              <span class="word-num">第 ${idx + 1} 句</span>
+              <button class="small-btn" onclick="speakText('${s.en.replace(/'/g, "\'")}')">🔊 朗讀此句</button>
+            </div>
+            <div class="sentence-en">${escapeHtml(s.en)}</div>
+            <div class="sentence-zh">${escapeHtml(s.zh)}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        document.getElementById("voiceStatus").textContent = "語音就緒";
+      };
+    }
+
+    renderVocab();
+    renderParagraph();
+  </script>
+</body>
+</html>
