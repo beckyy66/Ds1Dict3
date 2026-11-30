@@ -642,3 +642,89 @@
   </script>
 </body>
 </html>
+
+<!-- 藍色多瑙河 背景音樂自動循環模組 -->
+<div id="bgm-control" style="position:fixed; bottom:16px; right:16px; z-index:9999;">
+  <button id="bgm-btn" onclick="toggleDanube()" style="background:#2563eb; color:#fff; border:none; border-radius:999px; padding:8px 14px; font-size:13px; box-shadow:0 4px 10px rgba(0,0,0,0.2); cursor:pointer;">
+    🎵 藍色多瑙河：準備中 (點一下開始)
+  </button>
+</div>
+
+<script>
+(function() {
+  let audioCtx = null;
+  let isPlaying = false;
+  let timer = null;
+  let noteIndex = 0;
+
+  // 藍色多瑙河 (The Blue Danube) 經典主旋律音符與拍子
+  const melody = [
+    [293.66, 0.35], [293.66, 0.35], [369.99, 0.35], [440.00, 0.35], [440.00, 0.70],
+    [880.00, 0.35], [880.00, 0.35], [739.99, 0.35], [739.99, 0.70],
+    [293.66, 0.35], [293.66, 0.35], [369.99, 0.35], [440.00, 0.35], [440.00, 0.70],
+    [880.00, 0.35], [880.00, 0.35], [783.99, 0.35], [783.99, 0.70],
+    [277.18, 0.35], [277.18, 0.35], [329.63, 0.35], [493.88, 0.35], [493.88, 0.70],
+    [987.77, 0.35], [987.77, 0.35], [783.99, 0.35], [783.99, 0.70],
+    [277.18, 0.35], [277.18, 0.35], [329.63, 0.35], [493.88, 0.35], [493.88, 0.70],
+    [987.77, 0.35], [987.77, 0.35], [739.99, 0.35], [739.99, 0.70],
+    [0, 0.4] // 循環前短暫停頓
+  ];
+
+  function playNextNote() {
+    if (!isPlaying) return;
+    const [freq, dur] = melody[noteIndex];
+    if (freq > 0) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine'; // 柔和鋼琴/八音盒音色，唔會吵到溫習
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime); // 柔和背景音量
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur * 0.95);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    }
+    noteIndex = (noteIndex + 1) % melody.length;
+    timer = setTimeout(playNextNote, dur * 1000);
+  }
+
+  function startMusic() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    if (!isPlaying) {
+      isPlaying = true;
+      document.getElementById('bgm-btn').textContent = '🎵 藍色多瑙河：播放中 (點此暫停)';
+      playNextNote();
+    }
+  }
+
+  window.toggleDanube = function() {
+    if (isPlaying) {
+      isPlaying = false;
+      clearTimeout(timer);
+      document.getElementById('bgm-btn').textContent = '🔇 音樂已暫停 (點此播放)';
+    } else {
+      startMusic();
+    }
+  };
+
+  // 嘗試自動播放，並設定「首次點擊畫面任何位置即自動開聲」
+  window.addEventListener('load', () => {
+    try { startMusic(); } catch (e) {}
+  });
+  const unlock = () => {
+    if (!isPlaying) startMusic();
+    document.removeEventListener('click', unlock);
+    document.removeEventListener('touchstart', unlock);
+  };
+  document.addEventListener('click', unlock);
+  document.addEventListener('touchstart', unlock);
+})();
+</script>
