@@ -33,7 +33,7 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
-      padding-bottom: 48px;
+      padding-bottom: 72px;
     }
 
     header {
@@ -229,7 +229,10 @@
     .hidden-text .word-eng,
     .hidden-text .syllables,
     .hidden-text .hint,
-    .hidden-text .para-english {
+    .hidden-text .para-english,
+    .hidden-text .kw-word,
+    .hidden-text .kw-syl,
+    .hidden-text .kw-hint {
       filter: blur(7px);
       user-select: none;
     }
@@ -247,6 +250,7 @@
       border-radius: 8px;
       display: inline-block;
       width: fit-content;
+      font-weight: 600;
     }
 
     .hint {
@@ -287,22 +291,126 @@
 
     .para-box {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
       background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .para-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sent-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
     .para-english {
-      font-size: 1.04rem;
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.65;
+    }
+
+    .hl-word {
+      background: #fef08a;
+      color: #854d0e;
+      padding: 1px 5px;
+      border-radius: 6px;
     }
 
     .para-chi {
       font-size: 0.9rem;
       color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .kw-section {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .kw-section-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
       margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .kw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 10px;
+    }
+
+    .kw-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kw-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kw-word {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .kw-chi {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .kw-syl {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 7px;
+      width: fit-content;
+    }
+
+    .kw-hint {
+      font-size: 0.79rem;
+      color: var(--warn);
+      background: var(--warn-soft);
+      padding: 4px 7px;
+      border-radius: 7px;
+    }
+
+    .kw-card input[type="text"] {
+      padding: 6px 8px;
+      font-size: 0.88rem;
     }
   </style>
 </head>
@@ -313,7 +421,7 @@
       <p>默書日期：8th December, 2026 (Tuesday) · A. Vocabulary &amp; B. Paragraph</p>
       <div class="meta-tags">
         <span class="tag">A. Vocabulary (16 words · 30 marks)</span>
-        <span class="tag">B. Paragraph (60 marks)</span>
+        <span class="tag">B. Paragraph 逐句拆音背默 (60 marks)</span>
       </div>
     </div>
   </header>
@@ -342,7 +450,7 @@
 
     <nav class="tabs">
       <button type="button" class="tab-btn active" data-tab="vocab">A. Vocabulary (1–16)</button>
-      <button type="button" class="tab-btn" data-tab="paragraph">B. Paragraph</button>
+      <button type="button" class="tab-btn" data-tab="paragraph">B. Paragraph（逐句重點生字拆音）</button>
     </nav>
 
     <!-- A. Vocabulary -->
@@ -368,11 +476,13 @@
       <div class="card">
         <div class="toolbar-row">
           <div>
-            <strong>B. Paragraph 段落聽寫練習</strong>
-            <div style="font-size:0.85rem;color:var(--muted);">每錯串扣 3 分、標點或大小寫錯扣 1 分。可逐句聽寫或整段連讀。</div>
+            <strong>B. Paragraph 段落聽寫練習（逐句重點生字拆音）</strong>
+            <div style="font-size:0.85rem;color:var(--muted);">每句已抽出重點生字做拆音（Syllables）同串法提示，可先逐個字拆音串熟，再成句朗讀默寫。</div>
           </div>
           <div class="btn-group">
             <button type="button" class="accent" id="readFullParaBtn">整段朗讀</button>
+            <button type="button" class="primary" id="checkAllParaKwBtn">核對所有拆音生字</button>
+            <button type="button" id="clearParaKwBtn">清除段落輸入</button>
             <button type="button" id="toggleParaChiBtn">顯示／隱藏中文大意</button>
           </div>
         </div>
@@ -380,6 +490,12 @@
       <div id="paraList"></div>
     </section>
   </main>
+
+  <div id="bgm-control" style="position:fixed; bottom:16px; right:16px; z-index:9999;">
+    <button id="bgm-btn" type="button" style="background:#2563eb; color:#fff; border:none; border-radius:999px; padding:9px 15px; font-size:13px; box-shadow:0 4px 12px rgba(0,0,0,0.22); cursor:pointer;">
+      🎵 藍色多瑙河：點一下播放陪讀
+    </button>
+  </div>
 
   <script>
     const VOCAB_LIST = [
@@ -391,340 +507,6 @@
       { no: 6, word: "immediately", chi: "立即；馬上", syl: "im - me - di - ate - ly", hint: "雙寫 m（imme-），留意 -ately 結尾" },
       { no: 7, word: "neighbour", chi: "鄰居", syl: "neigh - bour", hint: "ei 喺前，結尾係 -bour（英式串法）" },
       { no: 8, word: "fainted", chi: "昏倒；暈倒", syl: "faint - ed", hint: "中間係 ai 組合 ＋ -ed" },
-      { no: 9, word: "slammed", chi: "砰地關上；猛撞", syl: "slammed", hint: "短母音 a 後要雙寫 m 再加 -ed" },
-      { no: 10, word: "sobbing", chi: "啜泣；嗚咽", syl: "sob - bing", hint: "短母音 o 後要雙寫 b 再加 -ing" },
-      { no: 11, word: "banged", chi: "猛擊；砰砰作響", syl: "banged", hint: "bang ＋ -ed" },
-      { no: 12, word: "rescued", chi: "營救；拯救", syl: "res - cued", hint: "res - cue，去 e 加 -d" },
-      { no: 13, word: "escape", chi: "逃脫；逃生", syl: "es - cape", hint: "開頭 es-，結尾 cape" },
-      { no: 14, word: "nodded", chi: "點頭", syl: "nod - ded", hint: "短母音 o 後要雙寫 d 再加 -ed" },
-      { no: 15, word: "crawled", chi: "爬行；匍匐", syl: "crawled", hint: "aw 組合 ＋ -led" },
-      { no: 16, word: "edge", chi: "邊緣；邊界", syl: "edge", hint: "中間有 d，結尾係 -ge" }
-    ];
+      { no: 9, word: "slammed", chi: "砰地關上；猛撞", syl: "slammed", hint: "短母音 a 後
 
-    const PARA_SENTENCES = [
-      {
-        en: "A firefighter was calling to them from the boat.",
-        chi: "一名消防員正從船上向他們呼喊。"
-      },
-      {
-        en: "“Help is on the way!” the firefighter cried.",
-        chi: "「救兵就快到啦！」消防員大聲喊道。"
-      },
-      {
-        en: "“We can’t reach you from here, but stay calm. Help is coming. We’ll get you down!”",
-        chi: "「我們從這裡夠不到你們，但要保持冷靜。救援正在趕來。我們會把你們接下來的！」"
-      },
-      {
-        en: "It was very windy on the roof and the rain was pouring down hard.",
-        chi: "屋頂上風很大，大雨傾盆而下。"
-      },
-      {
-        en: "The wind blew harder than ever.",
-        chi: "風比以往任何時候都刮得更猛烈。"
-      },
-      {
-        en: "A terrible noise was hurting them.",
-        chi: "可怕的噪音令他們感到難受。"
-      },
-      {
-        en: "Hal looked up and gasped.",
-        chi: "Hal 抬起頭，倒吸一口氣。"
-      },
-      {
-        en: "A police helicopter was over the building!",
-        chi: "一架警用直升機就在大樓上方！"
-      },
-      {
-        en: "“Look!” Hal shouted to Lina.",
-        chi: "「看！」Hal 向 Lina 大喊。"
-      },
-      {
-        en: "“They’ve come to rescue us!”",
-        chi: "「他們來救我們了！」"
-      }
-    ];
-
-    let rate = 0.78;
-    let hiddenMode = false;
-    let showParaChi = true;
-    let queueTimer = null;
-
-    const voiceStatus = document.getElementById("voiceStatus");
-    const currentPlaying = document.getElementById("currentPlaying");
-
-    function setPlayingLabel(text) {
-      currentPlaying.textContent = text ? `正在朗讀：${text}` : "目前未朗讀";
-    }
-
-    function stopSpeech() {
-      clearTimeout(queueTimer);
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      setPlayingLabel("");
-    }
-
-    function pickEnglishVoice() {
-      if (!("speechSynthesis" in window)) return null;
-      const voices = window.speechSynthesis.getVoices();
-      return (
-        voices.find(v => /en-(GB|US)/i.test(v.lang) && /natural|neural|google|samantha|daniel/i.test(v.name)) ||
-        voices.find(v => /^en/i.test(v.lang)) ||
-        null
-      );
-    }
-
-    function speak(text, label = text, onEnd = null) {
-      if (!("speechSynthesis" in window)) {
-        voiceStatus.textContent = "此瀏覽器不支援語音朗讀";
-        return;
-      }
-      stopSpeech();
-      const utter = new SpeechSynthesisUtterance(text);
-      const voice = pickEnglishVoice();
-      if (voice) utter.voice = voice;
-      utter.lang = voice ? voice.lang : "en-GB";
-      utter.rate = rate;
-      utter.onstart = () => {
-        voiceStatus.textContent = "語音朗讀中";
-        setPlayingLabel(label);
-      };
-      utter.onend = () => {
-        voiceStatus.textContent = "語音就緒";
-        setPlayingLabel("");
-        if (typeof onEnd === "function") onEnd();
-      };
-      utter.onerror = () => {
-        voiceStatus.textContent = "語音就緒";
-        setPlayingLabel("");
-      };
-      window.speechSynthesis.speak(utter);
-    }
-
-    function speakSequence(items, index = 0) {
-      if (index >= items.length) {
-        setPlayingLabel("");
-        return;
-      }
-      const item = items[index];
-      speak(item.text, item.label, () => {
-        queueTimer = setTimeout(() => speakSequence(items, index + 1), 650);
-      });
-    }
-
-    function renderVocab() {
-      const grid = document.getElementById("vocabGrid");
-      grid.innerHTML = VOCAB_LIST.map(item => `
-        <article class="word-card" data-word="${item.word}">
-          <div class="word-top">
-            <span class="word-num">#${item.no}</span>
-            <button type="button" class="speak-word-btn" data-text="${item.word}" data-label="#${item.no} ${item.word}">🔊 朗讀</button>
-          </div>
-          <div class="word-eng">${item.word}</div>
-          <div class="word-chi">${item.chi}</div>
-          <div class="syllables">拆音：${item.syl}</div>
-          <div class="hint">提示：${item.hint}</div>
-          <input type="text" class="spell-input" placeholder="輸入英文串法後按 Enter 或核對" autocomplete="off" autocapitalize="none" spellcheck="false" />
-          <div class="feedback"></div>
-        </article>
-      `).join("");
-
-      grid.querySelectorAll(".speak-word-btn").forEach(btn => {
-        btn.addEventListener("click", () => speak(btn.dataset.text, btn.dataset.label));
-      });
-
-      grid.querySelectorAll(".spell-input").forEach(input => {
-        input.addEventListener("keydown", e => {
-          if (e.key === "Enter") checkSingleWord(input.closest(".word-card"));
-        });
-      });
-    }
-
-    function checkSingleWord(card) {
-      const target = card.dataset.word;
-      const input = card.querySelector(".spell-input");
-      const fb = card.querySelector(".feedback");
-      const val = input.value.trim();
-
-      fb.classList.remove("ok", "bad");
-      if (!val) {
-        fb.textContent = "請先輸入串法";
-        fb.classList.add("bad");
-        return;
-      }
-
-      if (val === target) {
-        fb.textContent = `✓ 完全正確（${target}）`;
-        fb.classList.add("ok");
-      } else if (val.toLowerCase() === target.toLowerCase()) {
-        fb.textContent = `△ 字母啱，但大小寫有出入（正確：${target}，扣 1 分）`;
-        fb.classList.add("bad");
-      } else {
-        fb.textContent = `✕ 未正確，正確串法係：${target}`;
-        fb.classList.add("bad");
-      }
-    }
-
-    function renderParagraph() {
-      const list = document.getElementById("paraList");
-      list.innerHTML = PARA_SENTENCES.map((s, idx) => `
-        <div class="para-box">
-          <div class="para-english">${s.en}</div>
-          <div class="para-chi" style="display:${showParaChi ? "block" : "none"};">${s.chi}</div>
-          <div class="btn-group">
-            <button type="button" class="para-speak-btn" data-en="${s.en.replace(/"/g, "&quot;")}" data-label="第 ${idx + 1} 句">🔊 朗讀此句</button>
-          </div>
-        </div>
-      `).join("");
-
-      list.querySelectorAll(".para-speak-btn").forEach(btn => {
-        btn.addEventListener("click", () => speak(btn.dataset.en, btn.dataset.label));
-      });
-    }
-
-    document.querySelectorAll("#speedGroup button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#speedGroup button").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        rate = parseFloat(btn.dataset.rate);
-      });
-    });
-
-    document.getElementById("toggleHideBtn").addEventListener("click", e => {
-      hiddenMode = !hiddenMode;
-      document.body.classList.toggle("hidden-text", hiddenMode);
-      e.target.classList.toggle("active", hiddenMode);
-      e.target.textContent = hiddenMode ? "顯示英文串法" : "隱藏英文串法（聽寫模式）";
-    });
-
-    document.getElementById("stopSpeakBtn").addEventListener("click", stopSpeech);
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
-      });
-    });
-
-    document.getElementById("readAllVocabBtn").addEventListener("click", () => {
-      speakSequence(VOCAB_LIST.map(v => ({ text: v.word, label: `#${v.no} ${v.word}` })));
-    });
-
-    document.getElementById("checkAllVocabBtn").addEventListener("click", () => {
-      document.querySelectorAll("#vocabGrid .word-card").forEach(checkSingleWord);
-    });
-
-    document.getElementById("clearVocabBtn").addEventListener("click", () => {
-      document.querySelectorAll("#vocabGrid .spell-input").forEach(i => { i.value = ""; });
-      document.querySelectorAll("#vocabGrid .feedback").forEach(f => {
-        f.textContent = "";
-        f.className = "feedback";
-      });
-    });
-
-    document.getElementById("readFullParaBtn").addEventListener("click", () => {
-      speakSequence(PARA_SENTENCES.map((s, i) => ({ text: s.en, label: `第 ${i + 1} 句` })));
-    });
-
-    document.getElementById("toggleParaChiBtn").addEventListener("click", () => {
-      showParaChi = !showParaChi;
-      renderParagraph();
-    });
-
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = () => pickEnglishVoice();
-    }
-
-    renderVocab();
-    renderParagraph();
-  </script>
-</body>
-</html>
-
-<!-- 藍色多瑙河 背景音樂自動循環模組 -->
-<div id="bgm-control" style="position:fixed; bottom:16px; right:16px; z-index:9999;">
-  <button id="bgm-btn" onclick="toggleDanube()" style="background:#2563eb; color:#fff; border:none; border-radius:999px; padding:8px 14px; font-size:13px; box-shadow:0 4px 10px rgba(0,0,0,0.2); cursor:pointer;">
-    🎵 藍色多瑙河：準備中 (點一下開始)
-  </button>
-</div>
-
-<script>
-(function() {
-  let audioCtx = null;
-  let isPlaying = false;
-  let timer = null;
-  let noteIndex = 0;
-
-  // 藍色多瑙河 (The Blue Danube) 經典主旋律音符與拍子
-  const melody = [
-    [293.66, 0.35], [293.66, 0.35], [369.99, 0.35], [440.00, 0.35], [440.00, 0.70],
-    [880.00, 0.35], [880.00, 0.35], [739.99, 0.35], [739.99, 0.70],
-    [293.66, 0.35], [293.66, 0.35], [369.99, 0.35], [440.00, 0.35], [440.00, 0.70],
-    [880.00, 0.35], [880.00, 0.35], [783.99, 0.35], [783.99, 0.70],
-    [277.18, 0.35], [277.18, 0.35], [329.63, 0.35], [493.88, 0.35], [493.88, 0.70],
-    [987.77, 0.35], [987.77, 0.35], [783.99, 0.35], [783.99, 0.70],
-    [277.18, 0.35], [277.18, 0.35], [329.63, 0.35], [493.88, 0.35], [493.88, 0.70],
-    [987.77, 0.35], [987.77, 0.35], [739.99, 0.35], [739.99, 0.70],
-    [0, 0.4] // 循環前短暫停頓
-  ];
-
-  function playNextNote() {
-    if (!isPlaying) return;
-    const [freq, dur] = melody[noteIndex];
-    if (freq > 0) {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine'; // 柔和鋼琴/八音盒音色，唔會吵到溫習
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
       
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime); // 柔和背景音量
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur * 0.95);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur);
-    }
-    noteIndex = (noteIndex + 1) % melody.length;
-    timer = setTimeout(playNextNote, dur * 1000);
-  }
-
-  function startMusic() {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-    if (!isPlaying) {
-      isPlaying = true;
-      document.getElementById('bgm-btn').textContent = '🎵 藍色多瑙河：播放中 (點此暫停)';
-      playNextNote();
-    }
-  }
-
-  window.toggleDanube = function() {
-    if (isPlaying) {
-      isPlaying = false;
-      clearTimeout(timer);
-      document.getElementById('bgm-btn').textContent = '🔇 音樂已暫停 (點此播放)';
-    } else {
-      startMusic();
-    }
-  };
-
-  // 嘗試自動播放，並設定「首次點擊畫面任何位置即自動開聲」
-  window.addEventListener('load', () => {
-    try { startMusic(); } catch (e) {}
-  });
-  const unlock = () => {
-    if (!isPlaying) startMusic();
-    document.removeEventListener('click', unlock);
-    document.removeEventListener('touchstart', unlock);
-  };
-  document.addEventListener('click', unlock);
-  document.addEventListener('touchstart', unlock);
-})();
-</script>
