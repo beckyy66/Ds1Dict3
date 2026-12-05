@@ -33,7 +33,7 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
-      padding-bottom: 72px;
+      padding-bottom: 76px;
     }
 
     header {
@@ -349,11 +349,6 @@
       font-weight: 700;
       color: var(--accent);
       margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
     }
 
     .kw-grid {
@@ -453,7 +448,6 @@
       <button type="button" class="tab-btn" data-tab="paragraph">B. Paragraph（逐句重點生字拆音）</button>
     </nav>
 
-    <!-- A. Vocabulary -->
     <section class="panel active" id="panel-vocab">
       <div class="card">
         <div class="toolbar-row">
@@ -471,7 +465,6 @@
       <div class="word-grid" id="vocabGrid"></div>
     </section>
 
-    <!-- B. Paragraph -->
     <section class="panel" id="panel-paragraph">
       <div class="card">
         <div class="toolbar-row">
@@ -507,6 +500,201 @@
       { no: 6, word: "immediately", chi: "立即；馬上", syl: "im - me - di - ate - ly", hint: "雙寫 m（imme-），留意 -ately 結尾" },
       { no: 7, word: "neighbour", chi: "鄰居", syl: "neigh - bour", hint: "ei 喺前，結尾係 -bour（英式串法）" },
       { no: 8, word: "fainted", chi: "昏倒；暈倒", syl: "faint - ed", hint: "中間係 ai 組合 ＋ -ed" },
-      { no: 9, word: "slammed", chi: "砰地關上；猛撞", syl: "slammed", hint: "短母音 a 後
+      { no: 9, word: "slammed", chi: "砰地關上；猛撞", syl: "slammed", hint: "短母音 a 後要雙寫 m 再加 -ed" },
+      { no: 10, word: "sobbing", chi: "啜泣；嗚咽", syl: "sob - bing", hint: "短母音 o 後要雙寫 b 再加 -ing" },
+      { no: 11, word: "banged", chi: "猛擊；砰砰作響", syl: "banged", hint: "bang ＋ -ed" },
+      { no: 12, word: "rescued", chi: "營救；拯救", syl: "res - cued", hint: "res - cue，去 e 加 -d" },
+      { no: 13, word: "escape", chi: "逃脫；逃生", syl: "es - cape", hint: "開頭 es-，結尾 cape" },
+      { no: 14, word: "nodded", chi: "點頭", syl: "nod - ded", hint: "短母音 o 後要雙寫 d 再加 -ed" },
+      { no: 15, word: "crawled", chi: "爬行；匍匐", syl: "crawled", hint: "aw 組合 ＋ -led" },
+      { no: 16, word: "edge", chi: "邊緣；邊界", syl: "edge", hint: "中間有 d，結尾係 -ge" }
+    ];
 
-      
+    const PARA_SENTENCES = [
+      {
+        en: "A firefighter was calling to them from the boat.",
+        chi: "一名消防員正從船上向他們呼喊。",
+        keywords: [
+          { word: "firefighter", chi: "消防員", syl: "fire - fight - er", hint: "fire ＋ fight ＋ er，中間 gh 唔發音" },
+          { word: "calling", chi: "呼喊", syl: "call - ing", hint: "call 雙寫 l ＋ ing" },
+          { word: "boat", chi: "船", syl: "boat", hint: "中間係 oa 組合" }
+        ]
+      },
+      {
+        en: "“Help is on the way!” the firefighter cried.",
+        chi: "「救兵就快到啦！」消防員大聲喊道。",
+        keywords: [
+          { word: "firefighter", chi: "消防員", syl: "fire - fight - er", hint: "複合字，三個音節連埋唔分開" },
+          { word: "cried", chi: "大喊；哭喊", syl: "cried", hint: "cry 改 y 為 i 再加 -ed" }
+        ]
+      },
+      {
+        en: "“We can’t reach you from here, but stay calm. Help is coming. We’ll get you down!”",
+        chi: "「我們從這裡夠不到你們，但要保持冷靜。救援正在趕來。我們會把你們接下來的！」",
+        keywords: [
+          { word: "can’t", chi: "不能（縮寫）", syl: "can't", hint: "cannot 縮寫，t 前面要有撇號" },
+          { word: "reach", chi: "夠到；到達", syl: "reach", hint: "ea 組合 ＋ ch 結尾" },
+          { word: "calm", chi: "冷靜的", syl: "calm", hint: "中間 l 唔發音" },
+          { word: "coming", chi: "正在來臨", syl: "com - ing", hint: "come 去 e 再加 -ing" },
+          { word: "We’ll", chi: "我們將會（縮寫）", syl: "We'll", hint: "大階 W，加撇號 ＋ 雙寫 ll" }
+        ]
+      },
+      {
+        en: "It was very windy on the roof and the rain was pouring down hard.",
+        chi: "屋頂上風很大，大雨傾盆而下。",
+        keywords: [
+          { word: "windy", chi: "大風的", syl: "win - dy", hint: "wind ＋ y" },
+          { word: "roof", chi: "屋頂", syl: "roof", hint: "中間雙寫 oo" },
+          { word: "pouring", chi: "傾盆而下；倒", syl: "pour - ing", hint: "pour（ou 組合）＋ ing" }
+        ]
+      },
+      {
+        en: "The wind blew harder than ever.",
+        chi: "風比以往任何時候都刮得更猛烈。",
+        keywords: [
+          { word: "blew", chi: "吹（blow 過去式）", syl: "blew", hint: "ew 結尾" },
+          { word: "harder", chi: "更猛烈地", syl: "hard - er", hint: "hard ＋ er 比較級" }
+        ]
+      },
+      {
+        en: "A terrible noise was hurting them.",
+        chi: "可怕的噪音令他們感到難受。",
+        keywords: [
+          { word: "terrible", chi: "可怕的；糟糕的", syl: "ter - ri - ble", hint: "雙寫 r（terri-），結尾係 -ble" },
+          { word: "noise", chi: "噪音", syl: "noise", hint: "oi 組合 ＋ se 結尾" },
+          { word: "hurting", chi: "令……疼痛／難受", syl: "hurt - ing", hint: "ur 組合 ＋ ting" }
+        ]
+      },
+      {
+        en: "Hal looked up and gasped.",
+        chi: "Hal 抬起頭，倒吸一口氣。",
+        keywords: [
+          { word: "Hal", chi: "人名 Hal", syl: "Hal", hint: "人名開頭要大階 H" },
+          { word: "looked", chi: "看（過去式）", syl: "looked", hint: "雙寫 oo，尾音 -ed 讀 /t/ 音" },
+          { word: "gasped", chi: "倒吸一口氣；喘氣", syl: "gasped", hint: "gasp ＋ ed" }
+        ]
+      },
+      {
+        en: "A police helicopter was over the building!",
+        chi: "一架警用直升機就在大樓上方！",
+        keywords: [
+          { word: "police", chi: "警察的", syl: "po - lice", hint: "po - lice，結尾係 -ce" },
+          { word: "helicopter", chi: "直升機", syl: "hel - i - cop - ter", hint: "四個音節：hel - i - cop - ter" },
+          { word: "building", chi: "建築物；大樓", syl: "build - ing", hint: "build 入面有 ui，再加 -ing" }
+        ]
+      },
+      {
+        en: "“Look!” Hal shouted to Lina.",
+        chi: "「看！」Hal 向 Lina 大喊。",
+        keywords: [
+          { word: "Look", chi: "看（句首大階）", syl: "Look", hint: "引號內第一隻字，大階 L" },
+          { word: "shouted", chi: "大喊（過去式）", syl: "shout - ed", hint: "shout（ou 組合）＋ ed" },
+          { word: "Lina", chi: "人名 Lina", syl: "Li - na", hint: "人名開頭要大階 L" }
+        ]
+      },
+      {
+        en: "“They’ve come to rescue us!”",
+        chi: "「他們來救我們了！」",
+        keywords: [
+          { word: "They’ve", chi: "他們已經（縮寫）", syl: "They've", hint: "大階 T，ey 加撇號 ＋ ve" },
+          { word: "rescue", chi: "營救；拯救", syl: "res - cue", hint: "res - cue，結尾係 ue" }
+        ]
+      }
+    ];
+
+    let rate = 0.78;
+    let hiddenMode = false;
+    let showParaChi = true;
+    let queueTimer = null;
+
+    const voiceStatus = document.getElementById("voiceStatus");
+    const currentPlaying = document.getElementById("currentPlaying");
+
+    function setPlayingLabel(text) {
+      currentPlaying.textContent = text ? "正在朗讀：" + text : "目前未朗讀";
+    }
+
+    function stopSpeech() {
+      clearTimeout(queueTimer);
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      setPlayingLabel("");
+    }
+
+    function pickEnglishVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      return (
+        voices.find(v => /en-(GB|US)/i.test(v.lang) && /natural|neural|google|samantha|daniel/i.test(v.name)) ||
+        voices.find(v => /^en/i.test(v.lang)) ||
+        null
+      );
+    }
+
+    function speak(text, label, onEnd) {
+      if (!label) label = text;
+      if (!("speechSynthesis" in window)) {
+        voiceStatus.textContent = "此瀏覽器不支援語音朗讀";
+        return;
+      }
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voice = pickEnglishVoice();
+      if (voice) utter.voice = voice;
+      utter.lang = voice ? voice.lang : "en-GB";
+      utter.rate = rate;
+      utter.onstart = () => {
+        voiceStatus.textContent = "語音朗讀中";
+        setPlayingLabel(label);
+      };
+      utter.onend = () => {
+        voiceStatus.textContent = "語音就緒";
+        setPlayingLabel("");
+        if (typeof onEnd === "function") onEnd();
+      };
+      utter.onerror = () => {
+        voiceStatus.textContent = "語音就緒";
+        setPlayingLabel("");
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakSequence(items, index) {
+      if (!index) index = 0;
+      if (index >= items.length) {
+        setPlayingLabel("");
+        return;
+      }
+      const item = items[index];
+      speak(item.text, item.label, () => {
+        queueTimer = setTimeout(() => speakSequence(items, index + 1), 650);
+      });
+    }
+
+    function normalizeApos(str) {
+      return str.replace(/[\u2018\u2019']/g, "'");
+    }
+
+    function checkWordInput(target, inputEl, fbEl) {
+      const val = inputEl.value.trim();
+      const normTarget = normalizeApos(target);
+      const normVal = normalizeApos(val);
+
+      fbEl.classList.remove("ok", "bad");
+      if (!val) {
+        fbEl.textContent = "請先輸入串法";
+        fbEl.classList.add("bad");
+        return;
+      }
+
+      if (normVal === normTarget) {
+        fbEl.textContent = "✓ 完全正確（" + target + "）";
+        fbEl.classList.add("ok");
+      } else if (normVal.toLowerCase() === normTarget.toLowerCase()) {
+        fbEl.textContent = "△ 字母啱，但大小寫有出入（正確：" + target + "，扣 1 分）";
+        fbEl.classList.add("bad");
+      } else {
+        fbEl.textContent = "✕ 未正確，正確串法係：" + target;
+        fbEl.cl
+        
