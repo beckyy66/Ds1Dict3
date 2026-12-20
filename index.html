@@ -14,6 +14,12 @@
       --primary-soft: #eff6ff;
       --accent: #0f766e;
       --accent-soft: #f0fdfa;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --teal-btn: #0369a1;
+      --teal-btn-soft: #e0f2fe;
+      --syl-btn: #b45309;
+      --syl-btn-soft: #fef3c7;
       --warn: #b45309;
       --warn-soft: #fffbeb;
       --ok: #15803d;
@@ -44,7 +50,7 @@
     }
 
     .wrap {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 14px;
     }
@@ -107,9 +113,9 @@
       border: 1px solid var(--border);
       background: #fff;
       color: var(--ink);
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -136,6 +142,62 @@
       background: var(--primary-soft);
       border-color: var(--primary);
       color: var(--primary);
+    }
+
+    .top-speak-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    button.speak-syl-btn {
+      background: var(--syl-btn-soft);
+      border-color: #fde68a;
+      color: var(--syl-btn);
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+    button.speak-syl-btn:hover {
+      background: #fde68a;
+    }
+
+    .explain-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    button.chi-speak-btn {
+      background: var(--purple-soft);
+      border-color: #ddd6fe;
+      color: var(--purple);
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    button.chi-speak-btn:hover {
+      background: #ede9fe;
+    }
+
+    button.en-explain-btn {
+      background: var(--teal-btn-soft);
+      border-color: #bae6fd;
+      color: var(--teal-btn);
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    button.en-explain-btn:hover {
+      background: #bae6fd;
     }
 
     .status-bar {
@@ -190,14 +252,14 @@
 
     .word-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
       gap: 12px;
     }
 
     .word-card {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 13px;
+      padding: 14px;
       background: #fff;
       display: flex;
       flex-direction: column;
@@ -207,8 +269,9 @@
     .word-top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .word-num {
@@ -221,25 +284,44 @@
     }
 
     .word-eng {
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 800;
       letter-spacing: 0.3px;
     }
 
     .hidden-text .word-eng,
     .hidden-text .syllables,
-    .hidden-text .hint {
+    .hidden-text .hint,
+    .hidden-text .en-explain-text {
       filter: blur(7px);
       user-select: none;
     }
 
     .word-chi {
-      font-size: 0.92rem;
-      color: var(--muted);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sci-explain {
+      font-size: 0.84rem;
+      color: #334155;
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+      line-height: 1.5;
+    }
+
+    .en-explain-text {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: #0369a1;
+      line-height: 1.45;
     }
 
     .syllables {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--accent);
       background: var(--accent-soft);
       padding: 4px 8px;
@@ -301,10 +383,10 @@
   <header>
     <div class="wrap">
       <h1>SA1 科學／常識必背生字默書練習板</h1>
-      <p>Word list for SA1 · The following words may exist in SA1 and must be spelled correctly.</p>
+      <p>Word list for SA1 · 音節分段拆音朗讀 ＋ 粵語／英語雙語科學解釋朗讀</p>
       <div class="meta-tags">
-        <span class="tag">全部生字：30 個（含雙字詞組）</span>
-        <span class="tag">支援 1.0x / 0.5x / 0.2x 語音朗讀與拆音</span>
+        <span class="tag">全部生字：30 個（附逐段拆音朗讀）</span>
+        <span class="tag">英文發音（1.0x / 0.5x / 0.2x）＋ 粵語＆英語解釋</span>
       </div>
     </div>
   </header>
@@ -313,7 +395,7 @@
     <section class="toolbar">
       <div class="toolbar-row">
         <div class="btn-group" id="speedGroup">
-          <span style="font-size:0.86rem;font-weight:700;color:var(--muted);">朗讀速度：</span>
+          <span style="font-size:0.86rem;font-weight:700;color:var(--muted);">英文朗讀速度：</span>
           <button type="button" data-rate="1.0" class="active">1.0x 原速</button>
           <button type="button" data-rate="0.5">0.5x 慢速</button>
           <button type="button" data-rate="0.2">0.2x 超慢速</button>
@@ -343,10 +425,10 @@
         <div class="toolbar-row">
           <div>
             <strong>SA1 全部生字表（1–30）</strong>
-            <div style="font-size:0.85rem;color:var(--muted);">留意分開寫（如 food poisoning、water vapour）同連埋寫（freshwater、rainwater）。</div>
+            <div style="font-size:0.85rem;color:var(--muted);">按「🔤 朗讀拆音」會按音節逐段停頓讀出（例如 sed ... i ... men ... ta ... tion），幫小朋友分清每個母音同拼法！</div>
           </div>
           <div class="btn-group">
-            <button type="button" class="accent" id="readAllBtn">順序朗讀 1–30</button>
+            <button type="button" class="accent" id="readAllBtn">順序朗讀英文 1–30</button>
             <button type="button" class="primary" id="checkAllBtn">全部核對串法</button>
             <button type="button" id="clearAllBtn">清除輸入</button>
           </div>
@@ -360,7 +442,7 @@
         <div class="toolbar-row">
           <div>
             <strong>高危難串字與易混淆詞組精練（12 個重點）</strong>
-            <div style="font-size:0.85rem;color:var(--muted);">集中溫習最易漏字母、英式串法（-our）同雙字空格位。</div>
+            <div style="font-size:0.85rem;color:var(--muted);">集中溫習最易漏中間母音（如 temperature 嘅 a、hygienic 嘅 i）同雙字空格位。</div>
           </div>
           <div class="btn-group">
             <button type="button" class="accent" id="readHardBtn">順序朗讀重點字</button>
@@ -377,7 +459,7 @@
         <div class="toolbar-row">
           <div>
             <strong>隨機抽 10 題模擬默書（自動計分）</strong>
-            <div style="font-size:0.85rem;color:var(--muted);">按下「重新抽 10 題」會隨機抽出 10 個 SA1 生字並自動隱藏英文串法，聽讀後作答即可計分。</div>
+            <div style="font-size:0.85rem;color:var(--muted);">隨機抽出 10 個 SA1 生字並自動隱藏英文串法，可聽英文發音、拆音或粵語解釋作答。</div>
           </div>
           <div class="btn-group">
             <button type="button" class="accent" id="newQuizBtn">🎲 重新抽 10 題</button>
@@ -399,395 +481,177 @@
 
   <script>
     const SA1_WORDS = [
-      { no: 1, word: "sedimentation", chi: "沉澱（作用）", syl: "sed - i - men - ta - tion", hint: "結尾係 -tion，留意中間 sed-i-men", hard: true },
-      { no: 2, word: "filtration", chi: "過濾（作用）", syl: "fil - tra - tion", hint: "fil（唔好寫錯成 filter）＋ tra - tion", hard: true },
-      { no: 3, word: "disinfection", chi: "消毒", syl: "dis - in - fec - tion", hint: "dis ＋ in ＋ fec ＋ tion", hard: true },
-      { no: 4, word: "freshwater", chi: "淡水", syl: "fresh - wa - ter", hint: "連埋寫一個字，中間冇空格", hard: true },
-      { no: 5, word: "rainwater", chi: "雨水", syl: "rain - wa - ter", hint: "連埋寫一個字，中間冇空格", hard: false },
-      { no: 6, word: "hot", chi: "熱的", syl: "hot", hint: "短母音 o", hard: false },
-      { no: 7, word: "cold", chi: "冷的", syl: "cold", hint: "c - o - l - d", hard: false },
-      { no: 8, word: "expand", chi: "膨脹；擴張", syl: "ex - pand", hint: "ex ＋ pand（結尾有 d）", hard: false },
-      { no: 9, word: "contract", chi: "收縮", syl: "con - tract", hint: "con ＋ tract（結尾有 t）", hard: false },
-      { no: 10, word: "low", chi: "低的", syl: "low", hint: "ow 結尾", hard: false },
-      { no: 11, word: "sterilizing", chi: "殺菌；消毒", syl: "ster - i - liz - ing", hint: "留意中間係 i，liz 去 e 加 -ing", hard: true },
-      { no: 12, word: "liquid", chi: "液體", syl: "liq - uid", hint: "q 後面一定跟 u（li-quid）", hard: false },
-      { no: 13, word: "hygienic", chi: "衛生的", syl: "hy - gi - en - ic", hint: "難字重點：hy ＋ gi ＋ en ＋ ic（唔好漏 i）", hard: true },
-      { no: 14, word: "food poisoning", chi: "食物中毒", syl: "food poi - son - ing", hint: "兩個字分開寫，poi（oi 組合）＋ son ＋ ing", hard: true },
-      { no: 15, word: "cotton", chi: "棉花；棉", syl: "cot - ton", hint: "中間雙寫 t（tt）", hard: false },
-      { no: 16, word: "fine sand", chi: "細沙", syl: "fine sand", hint: "兩個字分開寫，fine 尾有 e", hard: true },
-      { no: 17, word: "increase", chi: "增加", syl: "in - crease", hint: "in ＋ crease（ea 組合，結尾 -se）", hard: false },
-      { no: 18, word: "decrease", chi: "減少", syl: "de - crease", hint: "de ＋ crease（同 increase 後半部一樣）", hard: false },
-      { no: 19, word: "transfer", chi: "傳遞；轉移", syl: "trans - fer", hint: "trans ＋ fer（結尾一個 r）", hard: false },
-      { no: 20, word: "conductor", chi: "導體（如導熱體）", syl: "con - duc - tor", hint: "結尾係 -tor，唔好寫成 -ter", hard: true },
-      { no: 21, word: "faster", chi: "更快的", syl: "fast - er", hint: "fast ＋ er", hard: false },
-      { no: 22, word: "slower", chi: "更慢的", syl: "slow - er", hint: "slow ＋ er", hard: false },
-      { no: 23, word: "size", chi: "大小；尺寸", syl: "size", hint: "結尾有 e", hard: false },
-      { no: 24, word: "volume", chi: "體積；容量", syl: "vol - ume", hint: "vol ＋ ume（結尾有 e）", hard: false },
-      { no: 25, word: "condense", chi: "凝結", syl: "con - dense", hint: "con ＋ dense（結尾 -se）", hard: false },
-      { no: 26, word: "surface area", chi: "表面面積", syl: "sur - face ar - e - a", hint: "兩個字分開寫，sur（ur 組合）＋ face", hard: true },
-      { no: 27, word: "ventilation", chi: "通風；空氣流通", syl: "ven - ti - la - tion", hint: "ven ＋ ti ＋ la ＋ tion", hard: false },
-      { no: 28, word: "solid", chi: "固體", syl: "sol - id", hint: "sol ＋ id（中間一個 l）", hard: false },
-      { no: 29, word: "temperature", chi: "溫度", syl: "tem - per - a - ture", hint: "難字重點：中間有個 a（tem-per-a-ture），好易漏寫", hard: true },
-      { no: 30, word: "water vapour", chi: "水蒸氣", syl: "wa - ter va - pour", hint: "兩個字分開寫，英式串法係 va-pour（有 u）", hard: true }
-    ];
-
-    let rate = 1.0;
-    let hiddenMode = false;
-    let queueTimer = null;
-    let isPaused = false;
-    let seqState = null;
-    let quizItems = [];
-
-    const voiceStatus = document.getElementById("voiceStatus");
-    const currentPlaying = document.getElementById("currentPlaying");
-    const pauseResumeBtn = document.getElementById("pauseResumeBtn");
-
-    function setPlayingLabel(text) {
-      currentPlaying.textContent = text ? "正在朗讀：" + text : "目前未朗讀";
-    }
-
-    function updatePauseBtn() {
-      if (isPaused && seqState) {
-        pauseResumeBtn.textContent = "▶️ 繼續朗讀";
-        pauseResumeBtn.classList.add("active");
-      } else {
-        pauseResumeBtn.textContent = "⏸️ 暫停朗讀";
-        pauseResumeBtn.classList.remove("active");
-      }
-    }
-
-    function stopSpeech() {
-      clearTimeout(queueTimer);
-      isPaused = false;
-      seqState = null;
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      voiceStatus.textContent = "語音就緒";
-      setPlayingLabel("");
-      updatePauseBtn();
-    }
-
-    function pickEnglishVoice() {
-      if (!("speechSynthesis" in window)) return null;
-      const voices = window.speechSynthesis.getVoices();
-      return (
-        voices.find(v => /en-(GB|US)/i.test(v.lang) && /natural|neural|google|samantha|daniel/i.test(v.name)) ||
-        voices.find(v => /^en/i.test(v.lang)) ||
-        null
-      );
-    }
-
-    function speakSingle(text, label, onEnd) {
-      if (!("speechSynthesis" in window)) {
-        voiceStatus.textContent = "此瀏覽器不支援語音朗讀";
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      const voice = pickEnglishVoice();
-      if (voice) utter.voice = voice;
-      utter.lang = voice ? voice.lang : "en-GB";
-      utter.rate = rate;
-      utter.onstart = () => {
-        voiceStatus.textContent = "語音朗讀中";
-        setPlayingLabel(label || text);
-      };
-      utter.onend = () => {
-        if (!isPaused) {
-          voiceStatus.textContent = "語音就緒";
-          if (!seqState) setPlayingLabel("");
-          if (typeof onEnd === "function") onEnd();
-        }
-      };
-      utter.onerror = () => {
-        if (!isPaused) {
-          voiceStatus.textContent = "語音就緒";
-          setPlayingLabel("");
-        }
-      };
-      window.speechSynthesis.speak(utter);
-    }
-
-    function runSequence() {
-      if (!seqState || isPaused) return;
-      if (seqState.index >= seqState.items.length) {
-        seqState = null;
-        isPaused = false;
-        voiceStatus.textContent = "語音就緒";
-        setPlayingLabel("");
-        updatePauseBtn();
-        return;
-      }
-      const item = seqState.items[seqState.index];
-      speakSingle(item.text, item.label, () => {
-        if (!seqState || isPaused) return;
-        seqState.index += 1;
-        queueTimer = setTimeout(runSequence, 800);
-      });
-    }
-
-    function speakSequence(items) {
-      stopSpeech();
-      seqState = { items: items, index: 0 };
-      updatePauseBtn();
-      runSequence();
-    }
-
-    pauseResumeBtn.addEventListener("click", () => {
-      if (!seqState) return;
-      if (!isPaused) {
-        isPaused = true;
-        clearTimeout(queueTimer);
-        window.speechSynthesis.cancel();
-        voiceStatus.textContent = "已暫停朗讀";
-        currentPlaying.textContent = "已暫停：" + seqState.items[seqState.index].label;
-        updatePauseBtn();
-      } else {
-        isPaused = false;
-        updatePauseBtn();
-        runSequence();
-      }
-    });
-
-    function normalizeSpaces(str) {
-      return str.trim().replace(/\s+/g, " ");
-    }
-
-    function checkWordInput(target, inputEl, fbEl) {
-      const val = normalizeSpaces(inputEl.value);
-      const normTarget = normalizeSpaces(target);
-
-      fbEl.classList.remove("ok", "bad");
-      if (!val) {
-        fbEl.textContent = "請先輸入串法";
-        fbEl.classList.add("bad");
-        return false;
-      }
-
-      if (val === normTarget) {
-        fbEl.textContent = "✓ 完全正確（" + target + "）";
-        fbEl.classList.add("ok");
-        return true;
-      } else if (val.toLowerCase() === normTarget.toLowerCase()) {
-        fbEl.textContent = "△ 字母啱，但大小寫有出入（正確：" + target + "）";
-        fbEl.classList.add("bad");
-        return false;
-      } else {
-        fbEl.textContent = "✕ 未正確，正確串法係：" + target;
-        fbEl.classList.add("bad");
-        return false;
-      }
-    }
-
-    function escapeAttr(str) {
-      return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-
-    function buildCardHTML(item, displayNo, isQuiz) {
-      return `
-        <article class="word-card" data-word="${escapeAttr(item.word)}">
-          <div class="word-top">
-            <span class="word-num">#${displayNo}</span>
-            <button type="button" class="speak-word-btn" data-text="${escapeAttr(item.word)}" data-label="#${displayNo} ${escapeAttr(item.word)}">🔊 朗讀</button>
-          </div>
-          <div class="word-eng" style="${isQuiz ? "display:none;" : ""}">${item.word}</div>
-          <div class="word-chi">${item.chi}</div>
-          <div class="syllables" style="${isQuiz ? "display:none;" : ""}">拆音：${item.syl}</div>
-          <div class="hint" style="${isQuiz ? "display:none;" : ""}">提示：${item.hint}</div>
-          <input type="text" class="spell-input" placeholder="" autocomplete="off" autocapitalize="none" spellcheck="false" />
-          <div class="feedback"></div>
-        </article>
-      `;
-    }
-
-    function bindGridEvents(container) {
-      container.querySelectorAll(".speak-word-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          stopSpeech();
-          speakSingle(btn.dataset.text, btn.dataset.label);
-        });
-      });
-
-      container.querySelectorAll(".spell-input").forEach(input => {
-        input.addEventListener("keydown", e => {
-          if (e.key === "Enter") {
-            const card = input.closest(".word-card");
-            checkWordInput(card.dataset.word, input, card.querySelector(".feedback"));
-          }
-        });
-      });
-    }
-
-    function renderAllWords() {
-      const grid = document.getElementById("allVocabGrid");
-      grid.innerHTML = SA1_WORDS.map(item => buildCardHTML(item, item.no, false)).join("");
-      bindGridEvents(grid);
-    }
-
-    function renderHardWords() {
-      const grid = document.getElementById("hardVocabGrid");
-      const hardList = SA1_WORDS.filter(w => w.hard);
-      grid.innerHTML = hardList.map(item => buildCardHTML(item, item.no, false)).join("");
-      bindGridEvents(grid);
-    }
-
-    function generateNewQuiz() {
-      const shuffled = [...SA1_WORDS].sort(() => Math.random() - 0.5);
-      quizItems = shuffled.slice(0, 10);
-      const grid = document.getElementById("quizGrid");
-      grid.innerHTML = quizItems.map((item, idx) => buildCardHTML(item, idx + 1, true)).join("");
-      bindGridEvents(grid);
-      const scoreBox = document.getElementById("quizScoreBox");
-      scoreBox.style.display = "none";
-      scoreBox.textContent = "";
-    }
-
-    document.querySelectorAll("#speedGroup button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#speedGroup button").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        rate = parseFloat(btn.dataset.rate);
-      });
-    });
-
-    document.getElementById("toggleHideBtn").addEventListener("click", e => {
-      hiddenMode = !hiddenMode;
-      document.body.classList.toggle("hidden-text", hiddenMode);
-      e.target.classList.toggle("active", hiddenMode);
-      e.target.textContent = hiddenMode ? "顯示英文串法" : "隱藏英文串法（聽寫模式）";
-    });
-
-    document.getElementById("stopSpeakBtn").addEventListener("click", stopSpeech);
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
-      });
-    });
-
-    document.getElementById("readAllBtn").addEventListener("click", () => {
-      speakSequence(SA1_WORDS.map(v => ({ text: v.word, label: "#" + v.no + " " + v.word })));
-    });
-
-    document.getElementById("checkAllBtn").addEventListener("click", () => {
-      document.querySelectorAll("#allVocabGrid .word-card").forEach(card => {
-        checkWordInput(card.dataset.word, card.querySelector(".spell-input"), card.querySelector(".feedback"));
-      });
-    });
-
-    document.getElementById("clearAllBtn").addEventListener("click", () => {
-      document.querySelectorAll("#allVocabGrid .spell-input").forEach(i => { i.value = ""; });
-      document.querySelectorAll("#allVocabGrid .feedback").forEach(f => {
-        f.textContent = "";
-        f.className = "feedback";
-      });
-    });
-
-    document.getElementById("readHardBtn").addEventListener("click", () => {
-      const hardList = SA1_WORDS.filter(w => w.hard);
-      speakSequence(hardList.map(v => ({ text: v.word, label: "#" + v.no + " " + v.word })));
-    });
-
-    document.getElementById("checkHardBtn").addEventListener("click", () => {
-      document.querySelectorAll("#hardVocabGrid .word-card").forEach(card => {
-        checkWordInput(card.dataset.word, card.querySelector(".spell-input"), card.querySelector(".feedback"));
-      });
-    });
-
-    document.getElementById("clearHardBtn").addEventListener("click", () => {
-      document.querySelectorAll("#hardVocabGrid .spell-input").forEach(i => { i.value = ""; });
-      document.querySelectorAll("#hardVocabGrid .feedback").forEach(f => {
-        f.textContent = "";
-        f.className = "feedback";
-      });
-    });
-
-    document.getElementById("newQuizBtn").addEventListener("click", generateNewQuiz);
-
-    document.getElementById("readQuizBtn").addEventListener("click", () => {
-      speakSequence(quizItems.map((v, idx) => ({ text: v.word, label: "第 " + (idx + 1) + " 題" })));
-    });
-
-    document.getElementById("checkQuizBtn").addEventListener("click", () => {
-      let correct = 0;
-      const cards = document.querySelectorAll("#quizGrid .word-card");
-      cards.forEach(card => {
-        const ok = checkWordInput(card.dataset.word, card.querySelector(".spell-input"), card.querySelector(".feedback"));
-        if (ok) correct += 1;
-        card.querySelectorAll(".word-eng, .syllables, .hint").forEach(el => { el.style.display = ""; });
-      });
-      const scoreBox = document.getElementById("quizScoreBox");
-      scoreBox.style.display = "block";
-      scoreBox.textContent = "模擬默書成績：" + correct + " / " + cards.length + " 題正確（" + (correct * 10) + " 分）";
-    });
-
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = () => pickEnglishVoice();
-    }
-
-    renderAllWords();
-    renderHardWords();
-    generateNewQuiz();
-
-    (function() {
-      let audioCtx = null;
-      let isPlaying = false;
-      let timer = null;
-      let stepIdx = 0;
-      const btn = document.getElementById("bgm-btn");
-
-      const notes = [
-        [293.66, 0.34], [293.66, 0.34], [369.99, 0.34], [440.00, 0.34], [440.00, 0.68],
-        [880.00, 0.34], [880.00, 0.34], [739.99, 0.34], [739.99, 0.68],
-        [293.66, 0.34], [293.66, 0.34], [369.99, 0.34], [440.00, 0.34], [440.00, 0.68],
-        [880.00, 0.34], [880.00, 0.34], [783.99, 0.34], [783.99, 0.68],
-        [277.18, 0.34], [277.18, 0.34], [329.63, 0.34], [493.88, 0.34], [493.88, 0.68],
-        [987.77, 0.34], [987.77, 0.34], [783.99, 0.34], [783.99, 0.68],
-        [277.18, 0.34], [277.18, 0.34], [329.63, 0.34], [493.88, 0.34], [493.88, 0.68],
-        [987.77, 0.34], [987.77, 0.34], [739.99, 0.34], [739.99, 0.68]
-      ];
-
-      function playNext() {
-        if (!isPlaying || !audioCtx) return;
-        const [freq, dur] = notes[stepIdx % notes.length];
-        stepIdx++;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.035, now + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.92);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + dur);
-        timer = setTimeout(playNext, dur * 1000);
-      }
-
-      btn.addEventListener("click", () => {
-        if (!audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AC();
-        }
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        isPlaying = !isPlaying;
-        if (isPlaying) {
-          btn.textContent = "🎵 藍色多瑙河：播放中 (點一下暫停)";
-          btn.style.background = "#0f766e";
-          playNext();
-        } else {
-          clearTimeout(timer);
-          btn.textContent = "🎵 藍色多瑙河：已暫停 (點一下繼續)";
-          btn.style.background = "#2563eb";
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+      {
+        no: 1, word: "sedimentation", chi: "沉積（作用）／沉澱（作用）",
+        explain: "把混濁的水靜置一段時間，較重的泥沙（mud）會慢慢沉到容器底部，令上層的水變清澈的過程。",
+        explainEn: "Sedimentation is the process where heavy mud and sand settle to the bottom of a container when muddy water stands still, leaving clearer water on top.",
+        syl: "sed - i - men - ta - tion",
+        sylSpeak: ["sed", "i", "men", "ta", "tion"],
+        hint: "結尾係 -tion，留意中間 sed-i-men", hard: true
+      },
+      {
+        no: 2, word: "filtration", chi: "過濾（作用）",
+        explain: "用濾紙、棉花或細沙隔走水中較大粒雜質的淨水方法，但未能殺死細菌。",
+        explainEn: "Filtration is a method of cleaning water by passing it through filter paper, cotton, or fine sand to remove larger solid impurities, though it cannot kill germs.",
+        syl: "fil - tra - tion",
+        sylSpeak: ["fil", "tra", "tion"],
+        hint: "fil（唔好寫錯成 filter）＋ tra - tion", hard: true
+      },
+      {
+        no: 3, word: "disinfection", chi: "消毒",
+        explain: "用煮沸、紫外線或加入消毒劑等方法，殺死水或物件表面有害細菌的過程。",
+        explainEn: "Disinfection is the process of killing harmful germs in water or on surfaces, such as by boiling, using ultraviolet light, or adding disinfectants.",
+        syl: "dis - in - fec - tion",
+        sylSpeak: ["dis", "in", "fec", "tion"],
+        hint: "dis ＋ in ＋ fec ＋ tion", hard: true
+      },
+      {
+        no: 4, word: "freshwater", chi: "淡水",
+        explain: "不含高鹽分的天然水（如河水、湖水），經過處理後可供人類飲用。",
+        explainEn: "Freshwater is natural water with very little salt, such as river water or lake water, which can be treated for drinking.",
+        syl: "fresh - wa - ter",
+        sylSpeak: ["fresh", "wa", "ter"],
+        hint: "連埋寫一個字，中間冇空格", hard: true
+      },
+      {
+        no: 5, word: "rainwater", chi: "雨水",
+        explain: "從雲層降落下來的雨，是地球上淡水的重要來源之一。",
+        explainEn: "Rainwater is water that falls as rain from clouds and is an important natural source of freshwater on Earth.",
+        syl: "rain - wa - ter",
+        sylSpeak: ["rain", "wa", "ter"],
+        hint: "連埋寫一個字，中間冇空格", hard: false
+      },
+      {
+        no: 6, word: "hot", chi: "熱的",
+        explain: "溫度較高的狀態，熱力會由熱的物體傳遞到冷的物體。",
+        explainEn: "Hot means having a high temperature. Heat always transfers from a hot object to a cold object.",
+        syl: "hot",
+        sylSpeak: ["h", "o", "t", "hot"],
+        hint: "短母音 o", hard: false
+      },
+      {
+        no: 7, word: "cold", chi: "冷的",
+        explain: "溫度較低的狀態，物體遇冷時通常會收縮。",
+        explainEn: "Cold means having a low temperature. Objects usually contract when they become cold.",
+        syl: "cold",
+        sylSpeak: ["c", "o", "l", "d", "cold"],
+        hint: "c - o - l - d", hard: false
+      },
+      {
+        no: 8, word: "expand", chi: "膨脹；擴張",
+        explain: "物體受熱時體積變大（熱脹），例如溫度計裡面的液體受熱上升。",
+        explainEn: "Expand means to become larger in size or volume when heated, such as the liquid rising inside a thermometer.",
+        syl: "ex - pand",
+        sylSpeak: ["ex", "pand"],
+        hint: "ex ＋ pand（結尾有 d）", hard: false
+      },
+      {
+        no: 9, word: "contract", chi: "收縮",
+        explain: "物體遇冷時體積變小（冷縮），例如乒乓球遇冷變凹或電線在冬天變緊。",
+        explainEn: "Contract means to become smaller in size or volume when cooled, such as overhead wires tightening in cold weather.",
+        syl: "con - tract",
+        sylSpeak: ["con", "tract"],
+        hint: "con ＋ tract（結尾有 t）", hard: false
+      },
+      {
+        no: 10, word: "low", chi: "低的",
+        explain: "數值或溫度較少、較低，例如把食物放在低溫雪櫃減慢細菌生長。",
+        explainEn: "Low means small in amount or temperature, such as storing food at a low temperature in a refrigerator to slow down bacterial growth.",
+        syl: "low",
+        sylSpeak: ["l", "ow", "low"],
+        hint: "ow 結尾", hard: false
+      },
+      {
+        no: 11, word: "sterilizing", chi: "殺菌；徹底消毒",
+        explain: "把細菌和微生物徹底消滅的過程，例如用高溫蒸氣消毒嬰兒奶瓶。",
+        explainEn: "Sterilizing is the process of completely destroying all germs and microorganisms, such as using hot steam to sterilize baby bottles.",
+        syl: "ster - i - liz - ing",
+        sylSpeak: ["ster", "i", "liz", "ing"],
+        hint: "留意中間係 i，liz 去 e 加 -ing", hard: true
+      },
+      {
+        no: 12, word: "liquid", chi: "液體",
+        explain: "物質的一種狀態（如水、油），有固定體積但沒有固定形狀，會隨容器改變形狀。",
+        explainEn: "A liquid is a state of matter, like water or oil, that has a fixed volume but takes the shape of its container.",
+        syl: "liq - uid",
+        sylSpeak: ["liq", "uid"],
+        hint: "q 後面一定跟 u（li-quid）", hard: false
+      },
+      {
+        no: 13, word: "hygienic", chi: "衛生的",
+        explain: "保持清潔、沒有細菌污染、符合健康標準的狀態。",
+        explainEn: "Hygienic means clean, free from harmful germs, and safe for health.",
+        syl: "hy - gi - en - ic",
+        sylSpeak: ["hy", "gi", "en", "ic"],
+        hint: "難字重點：hy ＋ gi ＋ en ＋ ic（唔好漏 i）", hard: true
+      },
+      {
+        no: 14, word: "food poisoning", chi: "食物中毒",
+        explain: "吃了受細菌污染、變壞或不潔的食物後，引起肚痛、嘔吐或腹瀉等不適。",
+        explainEn: "Food poisoning is an illness caused by eating spoiled or contaminated food, leading to stomach ache, vomiting, or diarrhoea.",
+        syl: "food poi - son - ing",
+        sylSpeak: ["food", "poi", "son", "ing"],
+        hint: "兩個字分開寫，poi（oi 組合）＋ son ＋ ing", hard: true
+      },
+      {
+        no: 15, word: "cotton", chi: "棉花；棉",
+        explain: "常用的過濾材料之一，放在漏斗中可以隔走水裡較細小的雜質。",
+        explainEn: "Cotton is a soft material often used in a funnel during filtration to trap small impurities in water.",
+        syl: "cot - ton",
+        sylSpeak: ["cot", "ton"],
+        hint: "中間雙寫 t（tt）", hard: false
+      },
+      {
+        no: 16, word: "fine sand", chi: "細沙",
+        explain: "顆粒很細小的沙，在簡易濾水器中用來隔走細微泥沙雜質。",
+        explainEn: "Fine sand consists of very small grains of sand used in water filters to trap tiny particles of dirt.",
+        syl: "fine sand",
+        sylSpeak: ["fine", "sand"],
+        hint: "兩個字分開寫，fine 尾有 e", hard: true
+      },
+      {
+        no: 17, word: "increase", chi: "增加",
+        explain: "數量、溫度或速度變多、變高。",
+        explainEn: "Increase means to become greater in amount, temperature, or speed.",
+        syl: "in - crease",
+        sylSpeak: ["in", "crease"],
+        hint: "in ＋ crease（ea 組合，結尾 -se）", hard: false
+      },
+      {
+        no: 18, word: "decrease", chi: "減少",
+        explain: "數量、溫度或速度變少、變低。",
+        explainEn: "Decrease means to become smaller or lower in amount, temperature, or speed.",
+        syl: "de - crease",
+        sylSpeak: ["de", "crease"],
+        hint: "de ＋ crease（同 increase 後半部一樣）", hard: false
+      },
+      {
+        no: 19, word: "transfer", chi: "傳遞；轉移",
+        explain: "熱能或物質從一個地方移動到另一個地方，例如熱力從熱湯傳到金屬湯匙。",
+        explainEn: "Transfer means moving heat or energy from one place or object to another, such as heat moving from hot soup to a metal spoon.",
+        syl: "trans - fer",
+        sylSpeak: ["trans", "fer"],
+        hint: "trans ＋ fer（結尾一個 r）", hard: false
+      },
+      {
+        no: 20, word: "conductor", chi: "導體（如導熱體）",
+        explain: "容易傳導熱力或電力的物質，例如鐵、銅等金屬（良導熱體）。",
+        explainEn: "A conductor is a material, such as iron or copper, that allows heat or electricity to pass through it easily.",
+        syl: "con - duc - tor",
+        sylSpeak: ["con", "duc", "tor"],
+        hint: "結尾係 -tor，唔好寫成 -ter", hard: true
+      },
+      {
+        no: 21, word: "faster", chi: "更快的",
+        explain: "速度比之前高，例如溫度升高時水分蒸發得更快。",
+        explainEn: "Faster means moving or happening at a higher speed, such as water evaporating faster when the temperature increases.",
+        syl: "fast - er",
+        sylSpeak: ["fast", "er"],
+        hint: "fast ＋ er", hard: false
+      },
+      {
+        no: 22, word: "slower", chi: "更慢的",
+        explain: "速度比之前低，例如表面面積較小時蒸發得更慢。",
+        explainEn: "Slower means moving or happening at a lower speed, such as water evaporating slower when the surface area is smaller.",
+        syl: "slow - er",
+        sylSpeak: ["slow
