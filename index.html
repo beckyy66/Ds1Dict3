@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DS1 Dictation 3 · Last Minute Rescue 默書練習板</title>
+  <title>SA1 科學／常識必背生字默書練習板 (Word list for SA1)</title>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -228,11 +228,7 @@
 
     .hidden-text .word-eng,
     .hidden-text .syllables,
-    .hidden-text .hint,
-    .hidden-text .para-english,
-    .hidden-text .kw-word,
-    .hidden-text .kw-syl,
-    .hidden-text .kw-hint {
+    .hidden-text .hint {
       filter: blur(7px);
       user-select: none;
     }
@@ -289,134 +285,26 @@
       color: var(--bad);
     }
 
-    .para-box {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-      background: #fff;
-      box-shadow: var(--shadow);
-    }
-
-    .para-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .sent-badge {
-      font-size: 0.78rem;
+    .quiz-score {
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--primary);
       background: var(--primary-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .para-english {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      line-height: 1.65;
-    }
-
-    .hl-word {
-      background: #fef08a;
-      color: #854d0e;
-      padding: 1px 5px;
-      border-radius: 6px;
-    }
-
-    .para-chi {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .kw-section {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-
-    .kw-section-title {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .kw-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 10px;
-    }
-
-    .kw-card {
-      background: #fff;
-      border: 1px solid var(--border);
+      padding: 8px 12px;
       border-radius: 10px;
-      padding: 10px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .kw-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .kw-word {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .kw-chi {
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-
-    .kw-syl {
-      font-size: 0.83rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 8px;
-      border-radius: 7px;
-      width: fit-content;
-    }
-
-    .kw-hint {
-      font-size: 0.79rem;
-      color: var(--warn);
-      background: var(--warn-soft);
-      padding: 4px 7px;
-      border-radius: 7px;
-    }
-
-    .kw-card input[type="text"] {
-      padding: 6px 8px;
-      font-size: 0.88rem;
+      margin-top: 10px;
+      display: none;
     }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap">
-      <h1>DS1 Dictation 3 · Last Minute Rescue 默書練習板</h1>
-      <p>默書日期：8th December, 2026 (Tuesday) · A. Vocabulary &amp; B. Paragraph</p>
+      <h1>SA1 科學／常識必背生字默書練習板</h1>
+      <p>Word list for SA1 · The following words may exist in SA1 and must be spelled correctly.</p>
       <div class="meta-tags">
-        <span class="tag">A. Vocabulary (16 words · 30 marks)</span>
-        <span class="tag">B. Paragraph 逐句拆音背默 (60 marks)</span>
+        <span class="tag">全部生字：30 個（含雙字詞組）</span>
+        <span class="tag">支援 1.0x / 0.5x / 0.2x 語音朗讀與拆音</span>
       </div>
     </div>
   </header>
@@ -432,8 +320,8 @@
         </div>
 
         <div class="btn-group">
-          <button type="button" id="togglePunctBtn" class="active">標點讀出：開啟</button>
           <button type="button" id="toggleHideBtn">隱藏英文串法（聽寫模式）</button>
+          <button type="button" id="pauseResumeBtn">⏸️ 暫停朗讀</button>
           <button type="button" id="stopSpeakBtn">停止朗讀</button>
         </div>
       </div>
@@ -445,43 +333,61 @@
     </section>
 
     <nav class="tabs">
-      <button type="button" class="tab-btn active" data-tab="vocab">A. Vocabulary (1–16)</button>
-      <button type="button" class="tab-btn" data-tab="paragraph">B. Paragraph（逐句重點生字拆音）</button>
+      <button type="button" class="tab-btn active" data-tab="all">全部生字練習 (1–30)</button>
+      <button type="button" class="tab-btn" data-tab="hard">高危難字／雙字詞精練</button>
+      <button type="button" class="tab-btn" data-tab="quiz">隨機抽 10 題模擬默書</button>
     </nav>
 
-    <section class="panel active" id="panel-vocab">
+    <section class="panel active" id="panel-all">
       <div class="card">
         <div class="toolbar-row">
           <div>
-            <strong>A. Vocabulary 生字練習（1–16）</strong>
-            <div style="font-size:0.85rem;color:var(--muted);">每錯串扣 3 分、大小寫錯扣 1 分，默書會抽 10 個字。</div>
+            <strong>SA1 全部生字表（1–30）</strong>
+            <div style="font-size:0.85rem;color:var(--muted);">留意分開寫（如 food poisoning、water vapour）同連埋寫（freshwater、rainwater）。</div>
           </div>
           <div class="btn-group">
-            <button type="button" class="accent" id="readAllVocabBtn">順序朗讀 1–16</button>
-            <button type="button" class="primary" id="checkAllVocabBtn">全部核對串法</button>
-            <button type="button" id="clearVocabBtn">清除輸入</button>
+            <button type="button" class="accent" id="readAllBtn">順序朗讀 1–30</button>
+            <button type="button" class="primary" id="checkAllBtn">全部核對串法</button>
+            <button type="button" id="clearAllBtn">清除輸入</button>
           </div>
         </div>
       </div>
-      <div class="word-grid" id="vocabGrid"></div>
+      <div class="word-grid" id="allVocabGrid"></div>
     </section>
 
-    <section class="panel" id="panel-paragraph">
+    <section class="panel" id="panel-hard">
       <div class="card">
         <div class="toolbar-row">
           <div>
-            <strong>B. Paragraph 段落聽寫練習（逐句重點生字拆音）</strong>
-            <div style="font-size:0.85rem;color:var(--muted);">已開啟「標點讀出」，朗讀句子時會按順序讀出引號、逗號、感嘆號及句號（可於上方切換）。</div>
+            <strong>高危難串字與易混淆詞組精練（12 個重點）</strong>
+            <div style="font-size:0.85rem;color:var(--muted);">集中溫習最易漏字母、英式串法（-our）同雙字空格位。</div>
           </div>
           <div class="btn-group">
-            <button type="button" class="accent" id="readFullParaBtn">整段朗讀</button>
-            <button type="button" class="primary" id="checkAllParaKwBtn">核對所有拆音生字</button>
-            <button type="button" id="clearParaKwBtn">清除段落輸入</button>
-            <button type="button" id="toggleParaChiBtn">顯示／隱藏中文大意</button>
+            <button type="button" class="accent" id="readHardBtn">順序朗讀重點字</button>
+            <button type="button" class="primary" id="checkHardBtn">核對重點字</button>
+            <button type="button" id="clearHardBtn">清除輸入</button>
           </div>
         </div>
       </div>
-      <div id="paraList"></div>
+      <div class="word-grid" id="hardVocabGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-quiz">
+      <div class="card">
+        <div class="toolbar-row">
+          <div>
+            <strong>隨機抽 10 題模擬默書（自動計分）</strong>
+            <div style="font-size:0.85rem;color:var(--muted);">按下「重新抽 10 題」會隨機抽出 10 個 SA1 生字並自動隱藏英文串法，聽讀後作答即可計分。</div>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="accent" id="newQuizBtn">🎲 重新抽 10 題</button>
+            <button type="button" id="readQuizBtn">🔊 順序朗讀本輪 10 題</button>
+            <button type="button" class="primary" id="checkQuizBtn">✅ 交卷並計分</button>
+          </div>
+        </div>
+        <div class="quiz-score" id="quizScoreBox"></div>
+      </div>
+      <div class="word-grid" id="quizGrid"></div>
     </section>
   </main>
 
@@ -492,190 +398,74 @@
   </div>
 
   <script>
-    const VOCAB_LIST = [
-      { no: 1, word: "suitcase", chi: "行李箱", syl: "suit - case", hint: "suit（套裝）＋ case（箱）" },
-      { no: 2, word: "shivered", chi: "發抖；打冷震", syl: "shiv - ered", hint: "尾音 -ered，發 /d/ 音" },
-      { no: 3, word: "reluctantly", chi: "不情願地；勉強地", syl: "re - luc - tant - ly", hint: "re - luc - tant - ly，四個音節唔好漏字母" },
-      { no: 4, word: "rail", chi: "欄杆；扶手；軌道", syl: "rail", hint: "中間係 ai 組合" },
-      { no: 5, word: "flood", chi: "水災；淹沒", syl: "flood", hint: "串法有 oo，但讀短 /ʌ/ 音" },
-      { no: 6, word: "immediately", chi: "立即；馬上", syl: "im - me - di - ate - ly", hint: "雙寫 m（imme-），留意 -ately 結尾" },
-      { no: 7, word: "neighbour", chi: "鄰居", syl: "neigh - bour", hint: "ei 喺前，結尾係 -bour（英式串法）" },
-      { no: 8, word: "fainted", chi: "昏倒；暈倒", syl: "faint - ed", hint: "中間係 ai 組合 ＋ -ed" },
-      { no: 9, word: "slammed", chi: "砰地關上；猛撞", syl: "slammed", hint: "短母音 a 後要雙寫 m 再加 -ed" },
-      { no: 10, word: "sobbing", chi: "啜泣；嗚咽", syl: "sob - bing", hint: "短母音 o 後要雙寫 b 再加 -ing" },
-      { no: 11, word: "banged", chi: "猛擊；砰砰作響", syl: "banged", hint: "bang ＋ -ed" },
-      { no: 12, word: "rescued", chi: "營救；拯救", syl: "res - cued", hint: "res - cue，去 e 加 -d" },
-      { no: 13, word: "escape", chi: "逃脫；逃生", syl: "es - cape", hint: "開頭 es-，結尾 cape" },
-      { no: 14, word: "nodded", chi: "點頭", syl: "nod - ded", hint: "短母音 o 後要雙寫 d 再加 -ed" },
-      { no: 15, word: "crawled", chi: "爬行；匍匐", syl: "crawled", hint: "aw 組合 ＋ -led" },
-      { no: 16, word: "edge", chi: "邊緣；邊界", syl: "edge", hint: "中間有 d，結尾係 -ge" }
-    ];
-
-    const PARA_SENTENCES = [
-      {
-        en: "A firefighter was calling to them from the boat.",
-        chi: "一名消防員正從船上向他們呼喊。",
-        keywords: [
-          { word: "firefighter", chi: "消防員", syl: "fire - fight - er", hint: "fire ＋ fight ＋ er，中間 gh 唔發音" },
-          { word: "calling", chi: "呼喊", syl: "call - ing", hint: "call 雙寫 l ＋ ing" },
-          { word: "boat", chi: "船", syl: "boat", hint: "中間係 oa 組合" }
-        ]
-      },
-      {
-        en: "“Help is on the way!” the firefighter cried.",
-        chi: "「救兵就快到啦！」消防員大聲喊道。",
-        keywords: [
-          { word: "firefighter", chi: "消防員", syl: "fire - fight - er", hint: "複合字，三個音節連埋唔分開" },
-          { word: "cried", chi: "大喊；哭喊", syl: "cried", hint: "cry 改 y 為 i 再加 -ed" }
-        ]
-      },
-      {
-        en: "“We can’t reach you from here, but stay calm. Help is coming. We’ll get you down!”",
-        chi: "「我們從這裡夠不到你們，但要保持冷靜。救援正在趕來。我們會把你們接下來的！」",
-        keywords: [
-          { word: "can’t", chi: "不能（縮寫）", syl: "can't", hint: "cannot 縮寫，t 前面要有撇號" },
-          { word: "reach", chi: "夠到；到達", syl: "reach", hint: "ea 組合 ＋ ch 結尾" },
-          { word: "calm", chi: "冷靜的", syl: "calm", hint: "中間 l 唔發音" },
-          { word: "coming", chi: "正在來臨", syl: "com - ing", hint: "come 去 e 再加 -ing" },
-          { word: "We’ll", chi: "我們將會（縮寫）", syl: "We'll", hint: "大階 W，加撇號 ＋ 雙寫 ll" }
-        ]
-      },
-      {
-        en: "It was very windy on the roof and the rain was pouring down hard.",
-        chi: "屋頂上風很大，大雨傾盆而下。",
-        keywords: [
-          { word: "windy", chi: "大風的", syl: "win - dy", hint: "wind ＋ y" },
-          { word: "roof", chi: "屋頂", syl: "roof", hint: "中間雙寫 oo" },
-          { word: "pouring", chi: "傾盆而下；倒", syl: "pour - ing", hint: "pour（ou 組合）＋ ing" }
-        ]
-      },
-      {
-        en: "The wind blew harder than ever.",
-        chi: "風比以往任何時候都刮得更猛烈。",
-        keywords: [
-          { word: "blew", chi: "吹（blow 過去式）", syl: "blew", hint: "ew 結尾" },
-          { word: "harder", chi: "更猛烈地", syl: "hard - er", hint: "hard ＋ er 比較級" }
-        ]
-      },
-      {
-        en: "A terrible noise was hurting them.",
-        chi: "可怕的噪音令他們感到難受。",
-        keywords: [
-          { word: "terrible", chi: "可怕的；糟糕的", syl: "ter - ri - ble", hint: "雙寫 r（terri-），結尾係 -ble" },
-          { word: "noise", chi: "噪音", syl: "noise", hint: "oi 組合 ＋ se 結尾" },
-          { word: "hurting", chi: "令……疼痛／難受", syl: "hurt - ing", hint: "ur 組合 ＋ ting" }
-        ]
-      },
-      {
-        en: "Hal looked up and gasped.",
-        chi: "Hal 抬起頭，倒吸一口氣。",
-        keywords: [
-          { word: "Hal", chi: "人名 Hal", syl: "Hal", hint: "人名開頭要大階 H" },
-          { word: "looked", chi: "看（過去式）", syl: "looked", hint: "雙寫 oo，尾音 -ed 讀 /t/ 音" },
-          { word: "gasped", chi: "倒吸一口氣；喘氣", syl: "gasped", hint: "gasp ＋ ed" }
-        ]
-      },
-      {
-        en: "A police helicopter was over the building!",
-        chi: "一架警用直升機就在大樓上方！",
-        keywords: [
-          { word: "police", chi: "警察的", syl: "po - lice", hint: "po - lice，結尾係 -ce" },
-          { word: "helicopter", chi: "直升機", syl: "hel - i - cop - ter", hint: "四個音節：hel - i - cop - ter" },
-          { word: "building", chi: "建築物；大樓", syl: "build - ing", hint: "build 入面有 ui，再加 -ing" }
-        ]
-      },
-      {
-        en: "“Look!” Hal shouted to Lina.",
-        chi: "「看！」Hal 向 Lina 大喊。",
-        keywords: [
-          { word: "Look", chi: "看（句首大階）", syl: "Look", hint: "引號內第一隻字，大階 L" },
-          { word: "shouted", chi: "大喊（過去式）", syl: "shout - ed", hint: "shout（ou 組合）＋ ed" },
-          { word: "Lina", chi: "人名 Lina", syl: "Li - na", hint: "人名開頭要大階 L" }
-        ]
-      },
-      {
-        en: "“They’ve come to rescue us!”",
-        chi: "「他們來救我們了！」",
-        keywords: [
-          { word: "They’ve", chi: "他們已經（縮寫）", syl: "They've", hint: "大階 T，ey 加撇號 ＋ ve" },
-          { word: "rescue", chi: "營救；拯救", syl: "res - cue", hint: "res - cue，結尾係 ue" }
-        ]
-      }
+    const SA1_WORDS = [
+      { no: 1, word: "sedimentation", chi: "沉澱（作用）", syl: "sed - i - men - ta - tion", hint: "結尾係 -tion，留意中間 sed-i-men", hard: true },
+      { no: 2, word: "filtration", chi: "過濾（作用）", syl: "fil - tra - tion", hint: "fil（唔好寫錯成 filter）＋ tra - tion", hard: true },
+      { no: 3, word: "disinfection", chi: "消毒", syl: "dis - in - fec - tion", hint: "dis ＋ in ＋ fec ＋ tion", hard: true },
+      { no: 4, word: "freshwater", chi: "淡水", syl: "fresh - wa - ter", hint: "連埋寫一個字，中間冇空格", hard: true },
+      { no: 5, word: "rainwater", chi: "雨水", syl: "rain - wa - ter", hint: "連埋寫一個字，中間冇空格", hard: false },
+      { no: 6, word: "hot", chi: "熱的", syl: "hot", hint: "短母音 o", hard: false },
+      { no: 7, word: "cold", chi: "冷的", syl: "cold", hint: "c - o - l - d", hard: false },
+      { no: 8, word: "expand", chi: "膨脹；擴張", syl: "ex - pand", hint: "ex ＋ pand（結尾有 d）", hard: false },
+      { no: 9, word: "contract", chi: "收縮", syl: "con - tract", hint: "con ＋ tract（結尾有 t）", hard: false },
+      { no: 10, word: "low", chi: "低的", syl: "low", hint: "ow 結尾", hard: false },
+      { no: 11, word: "sterilizing", chi: "殺菌；消毒", syl: "ster - i - liz - ing", hint: "留意中間係 i，liz 去 e 加 -ing", hard: true },
+      { no: 12, word: "liquid", chi: "液體", syl: "liq - uid", hint: "q 後面一定跟 u（li-quid）", hard: false },
+      { no: 13, word: "hygienic", chi: "衛生的", syl: "hy - gi - en - ic", hint: "難字重點：hy ＋ gi ＋ en ＋ ic（唔好漏 i）", hard: true },
+      { no: 14, word: "food poisoning", chi: "食物中毒", syl: "food poi - son - ing", hint: "兩個字分開寫，poi（oi 組合）＋ son ＋ ing", hard: true },
+      { no: 15, word: "cotton", chi: "棉花；棉", syl: "cot - ton", hint: "中間雙寫 t（tt）", hard: false },
+      { no: 16, word: "fine sand", chi: "細沙", syl: "fine sand", hint: "兩個字分開寫，fine 尾有 e", hard: true },
+      { no: 17, word: "increase", chi: "增加", syl: "in - crease", hint: "in ＋ crease（ea 組合，結尾 -se）", hard: false },
+      { no: 18, word: "decrease", chi: "減少", syl: "de - crease", hint: "de ＋ crease（同 increase 後半部一樣）", hard: false },
+      { no: 19, word: "transfer", chi: "傳遞；轉移", syl: "trans - fer", hint: "trans ＋ fer（結尾一個 r）", hard: false },
+      { no: 20, word: "conductor", chi: "導體（如導熱體）", syl: "con - duc - tor", hint: "結尾係 -tor，唔好寫成 -ter", hard: true },
+      { no: 21, word: "faster", chi: "更快的", syl: "fast - er", hint: "fast ＋ er", hard: false },
+      { no: 22, word: "slower", chi: "更慢的", syl: "slow - er", hint: "slow ＋ er", hard: false },
+      { no: 23, word: "size", chi: "大小；尺寸", syl: "size", hint: "結尾有 e", hard: false },
+      { no: 24, word: "volume", chi: "體積；容量", syl: "vol - ume", hint: "vol ＋ ume（結尾有 e）", hard: false },
+      { no: 25, word: "condense", chi: "凝結", syl: "con - dense", hint: "con ＋ dense（結尾 -se）", hard: false },
+      { no: 26, word: "surface area", chi: "表面面積", syl: "sur - face ar - e - a", hint: "兩個字分開寫，sur（ur 組合）＋ face", hard: true },
+      { no: 27, word: "ventilation", chi: "通風；空氣流通", syl: "ven - ti - la - tion", hint: "ven ＋ ti ＋ la ＋ tion", hard: false },
+      { no: 28, word: "solid", chi: "固體", syl: "sol - id", hint: "sol ＋ id（中間一個 l）", hard: false },
+      { no: 29, word: "temperature", chi: "溫度", syl: "tem - per - a - ture", hint: "難字重點：中間有個 a（tem-per-a-ture），好易漏寫", hard: true },
+      { no: 30, word: "water vapour", chi: "水蒸氣", syl: "wa - ter va - pour", hint: "兩個字分開寫，英式串法係 va-pour（有 u）", hard: true }
     ];
 
     let rate = 1.0;
     let hiddenMode = false;
-    let showParaChi = true;
-    let readPunctuation = true;
     let queueTimer = null;
     let isPaused = false;
-    let activePlayback = null;
+    let seqState = null;
+    let quizItems = [];
 
     const voiceStatus = document.getElementById("voiceStatus");
     const currentPlaying = document.getElementById("currentPlaying");
+    const pauseResumeBtn = document.getElementById("pauseResumeBtn");
 
     function setPlayingLabel(text) {
       currentPlaying.textContent = text ? "正在朗讀：" + text : "目前未朗讀";
     }
 
-    function refreshAllSentencePauseButtons() {
-      document.querySelectorAll(".para-pause-btn").forEach(btn => {
-        const idx = parseInt(btn.dataset.idx, 10);
-        const isThisSentence = activePlayback && activePlayback.mode === "sentence" && activePlayback.sentIdx === idx;
-        if (isThisSentence && isPaused) {
-          btn.textContent = "▶️ 繼續朗讀整句";
-          btn.classList.add("active");
-        } else {
-          btn.textContent = "⏸️ 朗讀整句暫停";
-          btn.classList.remove("active");
-        }
-      });
+    function updatePauseBtn() {
+      if (isPaused && seqState) {
+        pauseResumeBtn.textContent = "▶️ 繼續朗讀";
+        pauseResumeBtn.classList.add("active");
+      } else {
+        pauseResumeBtn.textContent = "⏸️ 暫停朗讀";
+        pauseResumeBtn.classList.remove("active");
+      }
     }
 
     function stopSpeech() {
       clearTimeout(queueTimer);
       isPaused = false;
-      activePlayback = null;
+      seqState = null;
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
       voiceStatus.textContent = "語音就緒";
       setPlayingLabel("");
-      refreshAllSentencePauseButtons();
-    }
-
-    function pauseSentencePlayback() {
-      if (!("speechSynthesis" in window)) return;
-      if (!activePlayback || activePlayback.mode !== "sentence") return;
-
-      if (!isPaused) {
-        isPaused = true;
-        clearTimeout(queueTimer);
-        if (typeof window.speechSynthesis.pause === "function") {
-          window.speechSynthesis.pause();
-        } else {
-          window.speechSynthesis.cancel();
-        }
-        voiceStatus.textContent = "已暫停朗讀";
-        currentPlaying.textContent = "已暫停朗讀：" + activePlayback.label;
-        refreshAllSentencePauseButtons();
-      } else {
-        isPaused = false;
-        voiceStatus.textContent = "語音朗讀中";
-        setPlayingLabel(activePlayback.label);
-        refreshAllSentencePauseButtons();
-        if (typeof window.speechSynthesis.resume === "function" && window.speechSynthesis.paused) {
-          window.speechSynthesis.resume();
-        } else {
-          speakSegments(
-            activePlayback.segments,
-            activePlayback.segIndex,
-            activePlayback.label,
-            activePlayback.onDone,
-            activePlayback.sentIdx
-          );
-        }
-      }
+      updatePauseBtn();
     }
 
     function pickEnglishVoice() {
@@ -688,112 +478,12 @@
       );
     }
 
-    function tokenizeDictationSegments(text, withPunct) {
-      if (!withPunct) {
-        return [text.trim()].filter(Boolean);
-      }
-      const punctNames = {
-        "\u201c": "open quotation mark",
-        "\u201d": "close quotation mark",
-        "!": "exclamation mark",
-        "?": "question mark",
-        ",": "comma",
-        ".": "full stop"
-      };
-      const segments = [];
-      let buffer = "";
-
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        if (Object.prototype.hasOwnProperty.call(punctNames, ch)) {
-          if (buffer.trim()) {
-            segments.push(buffer.trim());
-            buffer = "";
-          }
-          segments.push(punctNames[ch]);
-        } else if (/\s/.test(ch)) {
-          if (buffer.trim()) {
-            segments.push(buffer.trim());
-            buffer = "";
-          }
-        } else {
-          buffer += ch;
-        }
-      }
-      if (buffer.trim()) {
-        segments.push(buffer.trim());
-      }
-      return segments;
-    }
-
-    function speakSegments(segments, index, label, onDone, sentIdx) {
-      if (isPaused) {
-        if (activePlayback) {
-          activePlayback.segments = segments;
-          activePlayback.segIndex = index;
-        }
-        return;
-      }
-      if (index >= segments.length) {
-        activePlayback = null;
-        isPaused = false;
-        voiceStatus.textContent = "語音就緒";
-        setPlayingLabel("");
-        refreshAllSentencePauseButtons();
-        if (typeof onDone === "function") onDone();
-        return;
-      }
-      activePlayback = {
-        mode: "sentence",
-        sentIdx: sentIdx,
-        segments: segments,
-        segIndex: index,
-        label: label,
-        onDone: onDone
-      };
-      refreshAllSentencePauseButtons();
-
-      const seg = segments[index];
-      const utter = new SpeechSynthesisUtterance(seg);
-      const voice = pickEnglishVoice();
-      if (voice) utter.voice = voice;
-      utter.lang = voice ? voice.lang : "en-GB";
-      utter.rate = rate;
-      utter.onstart = () => {
-        if (!isPaused) {
-          voiceStatus.textContent = "語音朗讀中";
-          setPlayingLabel(label);
-        }
-      };
-      utter.onend = () => {
-        if (isPaused) {
-          if (activePlayback) activePlayback.segIndex = index + 1;
-          return;
-        }
-        const pauseMs = /mark|comma|full stop/.test(seg) ? 160 : 90;
-        queueTimer = setTimeout(() => speakSegments(segments, index + 1, label, onDone, sentIdx), pauseMs);
-      };
-      utter.onerror = () => {
-        if (!isPaused) {
-          stopSpeech();
-        }
-      };
-      window.speechSynthesis.speak(utter);
-    }
-
-    function speak(text, label, onEnd, options) {
-      const opts = options || {};
-      if (!label) label = text;
+    function speakSingle(text, label, onEnd) {
       if (!("speechSynthesis" in window)) {
         voiceStatus.textContent = "此瀏覽器不支援語音朗讀";
         return;
       }
-      stopSpeech();
-      if (opts.isSentence) {
-        const segs = tokenizeDictationSegments(text, readPunctuation);
-        speakSegments(segs, 0, label, onEnd, opts.sentIdx);
-        return;
-      }
+      window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       const voice = pickEnglishVoice();
       if (voice) utter.voice = voice;
@@ -801,102 +491,125 @@
       utter.rate = rate;
       utter.onstart = () => {
         voiceStatus.textContent = "語音朗讀中";
-        setPlayingLabel(label);
+        setPlayingLabel(label || text);
       };
       utter.onend = () => {
-        voiceStatus.textContent = "語音就緒";
-        setPlayingLabel("");
-        if (typeof onEnd === "function") onEnd();
+        if (!isPaused) {
+          voiceStatus.textContent = "語音就緒";
+          if (!seqState) setPlayingLabel("");
+          if (typeof onEnd === "function") onEnd();
+        }
       };
       utter.onerror = () => {
-        voiceStatus.textContent = "語音就緒";
-        setPlayingLabel("");
+        if (!isPaused) {
+          voiceStatus.textContent = "語音就緒";
+          setPlayingLabel("");
+        }
       };
       window.speechSynthesis.speak(utter);
     }
 
-    function speakSequence(items, index, options) {
-      if (!index) index = 0;
-      if (index >= items.length) {
+    function runSequence() {
+      if (!seqState || isPaused) return;
+      if (seqState.index >= seqState.items.length) {
+        seqState = null;
+        isPaused = false;
+        voiceStatus.textContent = "語音就緒";
         setPlayingLabel("");
+        updatePauseBtn();
         return;
       }
-      const item = items[index];
-      const itemOpts = Object.assign({}, options, item.extraOpts || {});
-      speak(item.text, item.label, () => {
-        queueTimer = setTimeout(() => speakSequence(items, index + 1, options), 650);
-      }, itemOpts);
+      const item = seqState.items[seqState.index];
+      speakSingle(item.text, item.label, () => {
+        if (!seqState || isPaused) return;
+        seqState.index += 1;
+        queueTimer = setTimeout(runSequence, 800);
+      });
     }
 
-    function normalizeApos(str) {
-      return str.replace(/[\u2018\u2019']/g, "'");
+    function speakSequence(items) {
+      stopSpeech();
+      seqState = { items: items, index: 0 };
+      updatePauseBtn();
+      runSequence();
+    }
+
+    pauseResumeBtn.addEventListener("click", () => {
+      if (!seqState) return;
+      if (!isPaused) {
+        isPaused = true;
+        clearTimeout(queueTimer);
+        window.speechSynthesis.cancel();
+        voiceStatus.textContent = "已暫停朗讀";
+        currentPlaying.textContent = "已暫停：" + seqState.items[seqState.index].label;
+        updatePauseBtn();
+      } else {
+        isPaused = false;
+        updatePauseBtn();
+        runSequence();
+      }
+    });
+
+    function normalizeSpaces(str) {
+      return str.trim().replace(/\s+/g, " ");
     }
 
     function checkWordInput(target, inputEl, fbEl) {
-      const val = inputEl.value.trim();
-      const normTarget = normalizeApos(target);
-      const normVal = normalizeApos(val);
+      const val = normalizeSpaces(inputEl.value);
+      const normTarget = normalizeSpaces(target);
 
       fbEl.classList.remove("ok", "bad");
       if (!val) {
         fbEl.textContent = "請先輸入串法";
         fbEl.classList.add("bad");
-        return;
+        return false;
       }
 
-      if (normVal === normTarget) {
+      if (val === normTarget) {
         fbEl.textContent = "✓ 完全正確（" + target + "）";
         fbEl.classList.add("ok");
-      } else if (normVal.toLowerCase() === normTarget.toLowerCase()) {
-        fbEl.textContent = "△ 字母啱，但大小寫有出入（正確：" + target + "，扣 1 分）";
+        return true;
+      } else if (val.toLowerCase() === normTarget.toLowerCase()) {
+        fbEl.textContent = "△ 字母啱，但大小寫有出入（正確：" + target + "）";
         fbEl.classList.add("bad");
+        return false;
       } else {
         fbEl.textContent = "✕ 未正確，正確串法係：" + target;
         fbEl.classList.add("bad");
+        return false;
       }
-    }
-
-    function escapeRegExp(str) {
-      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     }
 
     function escapeAttr(str) {
       return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    function highlightKeywordsInSentence(sentence, keywords) {
-      let html = sentence;
-      const uniqueWords = [...new Set(keywords.map(k => k.word))];
-      uniqueWords.forEach(w => {
-        const escaped = escapeRegExp(w);
-        const regex = new RegExp("(^|[^A-Za-z\u2018\u2019'])(" + escaped + ")(?=$|[^A-Za-z\u2018\u2019'])", "g");
-        html = html.replace(regex, '$1<span class="hl-word">$2</span>');
-      });
-      return html;
-    }
-
-    function renderVocab() {
-      const grid = document.getElementById("vocabGrid");
-      grid.innerHTML = VOCAB_LIST.map(item => `
+    function buildCardHTML(item, displayNo, isQuiz) {
+      return `
         <article class="word-card" data-word="${escapeAttr(item.word)}">
           <div class="word-top">
-            <span class="word-num">#${item.no}</span>
-            <button type="button" class="speak-word-btn" data-text="${escapeAttr(item.word)}" data-label="#${item.no} ${escapeAttr(item.word)}">🔊 朗讀</button>
+            <span class="word-num">#${displayNo}</span>
+            <button type="button" class="speak-word-btn" data-text="${escapeAttr(item.word)}" data-label="#${displayNo} ${escapeAttr(item.word)}">🔊 朗讀</button>
           </div>
-          <div class="word-eng">${item.word}</div>
+          <div class="word-eng" style="${isQuiz ? "display:none;" : ""}">${item.word}</div>
           <div class="word-chi">${item.chi}</div>
-          <div class="syllables">拆音：${item.syl}</div>
-          <div class="hint">提示：${item.hint}</div>
-          <input type="text" class="spell-input" placeholder="輸入英文串法後按 Enter 或核對" autocomplete="off" autocapitalize="none" spellcheck="false" />
+          <div class="syllables" style="${isQuiz ? "display:none;" : ""}">拆音：${item.syl}</div>
+          <div class="hint" style="${isQuiz ? "display:none;" : ""}">提示：${item.hint}</div>
+          <input type="text" class="spell-input" placeholder="" autocomplete="off" autocapitalize="none" spellcheck="false" />
           <div class="feedback"></div>
         </article>
-      `).join("");
+      `;
+    }
 
-      grid.querySelectorAll(".speak-word-btn").forEach(btn => {
-        btn.addEventListener("click", () => speak(btn.dataset.text, btn.dataset.label));
+    function bindGridEvents(container) {
+      container.querySelectorAll(".speak-word-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stopSpeech();
+          speakSingle(btn.dataset.text, btn.dataset.label);
+        });
       });
 
-      grid.querySelectorAll(".spell-input").forEach(input => {
+      container.querySelectorAll(".spell-input").forEach(input => {
         input.addEventListener("keydown", e => {
           if (e.key === "Enter") {
             const card = input.closest(".word-card");
@@ -906,88 +619,28 @@
       });
     }
 
-    function renderParagraph() {
-      const list = document.getElementById("paraList");
-      list.innerHTML = PARA_SENTENCES.map((s, idx) => `
-        <div class="para-box" data-sent-idx="${idx}">
-          <div class="para-header">
-            <span class="sent-badge">第 ${idx + 1} 句</span>
-            <div class="btn-group">
-              <button type="button" class="para-speak-btn" data-idx="${idx}" data-en="${escapeAttr(s.en)}" data-label="第 ${idx + 1} 句">🔊 朗讀整句</button>
-              <button type="button" class="para-pause-btn" data-idx="${idx}">⏸️ 朗讀整句暫停</button>
-              <button type="button" class="para-kw-seq-btn" data-idx="${idx}">🔤 逐個拆音生字朗讀</button>
-            </div>
-          </div>
-          <div class="para-english">${highlightKeywordsInSentence(s.en, s.keywords)}</div>
-          <div class="para-chi" style="display:${showParaChi ? "block" : "none"};">${s.chi}</div>
+    function renderAllWords() {
+      const grid = document.getElementById("allVocabGrid");
+      grid.innerHTML = SA1_WORDS.map(item => buildCardHTML(item, item.no, false)).join("");
+      bindGridEvents(grid);
+    }
 
-          <div class="kw-section">
-            <div class="kw-section-title">本句重點生字拆音背默（共 ${s.keywords.length} 個）</div>
-            <div class="kw-grid">
-              ${s.keywords.map(kw => `
-                <div class="kw-card" data-word="${escapeAttr(kw.word)}">
-                  <div class="kw-top">
-                    <span class="kw-word">${kw.word}</span>
-                    <button type="button" class="kw-speak-btn" data-text="${escapeAttr(kw.word)}" data-label="${escapeAttr(kw.word)}">🔊 讀字</button>
-                  </div>
-                  <div class="kw-chi">${kw.chi}</div>
-                  <div class="kw-syl">拆音：${kw.syl}</div>
-                  <div class="kw-hint">提示：${kw.hint}</div>
-                  <input type="text" class="kw-input" placeholder="" autocomplete="off" autocapitalize="none" spellcheck="false" />
-                  <div class="feedback"></div>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        </div>
-      `).join("");
+    function renderHardWords() {
+      const grid = document.getElementById("hardVocabGrid");
+      const hardList = SA1_WORDS.filter(w => w.hard);
+      grid.innerHTML = hardList.map(item => buildCardHTML(item, item.no, false)).join("");
+      bindGridEvents(grid);
+    }
 
-      list.querySelectorAll(".para-speak-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const idx = parseInt(btn.dataset.idx, 10);
-          speak(btn.dataset.en, btn.dataset.label, null, { isSentence: true, sentIdx: idx });
-        });
-      });
-
-      list.querySelectorAll(".para-pause-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const idx = parseInt(btn.dataset.idx, 10);
-          if (!activePlayback || activePlayback.mode !== "sentence" || activePlayback.sentIdx !== idx) {
-            const s = PARA_SENTENCES[idx];
-            speak(s.en, "第 " + (idx + 1) + " 句", null, { isSentence: true, sentIdx: idx });
-            setTimeout(() => {
-              if (activePlayback && activePlayback.mode === "sentence" && activePlayback.sentIdx === idx && !isPaused) {
-                pauseSentencePlayback();
-              }
-            }, 60);
-          } else {
-            pauseSentencePlayback();
-          }
-        });
-      });
-
-      list.querySelectorAll(".para-kw-seq-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const idx = parseInt(btn.dataset.idx, 10);
-          const kws = PARA_SENTENCES[idx].keywords;
-          speakSequence(kws.map(k => ({ text: k.word, label: "第 " + (idx + 1) + " 句生字：" + k.word })));
-        });
-      });
-
-      list.querySelectorAll(".kw-speak-btn").forEach(btn => {
-        btn.addEventListener("click", () => speak(btn.dataset.text, btn.dataset.label));
-      });
-
-      list.querySelectorAll(".kw-input").forEach(input => {
-        input.addEventListener("keydown", e => {
-          if (e.key === "Enter") {
-            const card = input.closest(".kw-card");
-            checkWordInput(card.dataset.word, input, card.querySelector(".feedback"));
-          }
-        });
-      });
-
-      refreshAllSentencePauseButtons();
+    function generateNewQuiz() {
+      const shuffled = [...SA1_WORDS].sort(() => Math.random() - 0.5);
+      quizItems = shuffled.slice(0, 10);
+      const grid = document.getElementById("quizGrid");
+      grid.innerHTML = quizItems.map((item, idx) => buildCardHTML(item, idx + 1, true)).join("");
+      bindGridEvents(grid);
+      const scoreBox = document.getElementById("quizScoreBox");
+      scoreBox.style.display = "none";
+      scoreBox.textContent = "";
     }
 
     document.querySelectorAll("#speedGroup button").forEach(btn => {
@@ -996,12 +649,6 @@
         btn.classList.add("active");
         rate = parseFloat(btn.dataset.rate);
       });
-    });
-
-    document.getElementById("togglePunctBtn").addEventListener("click", e => {
-      readPunctuation = !readPunctuation;
-      e.target.classList.toggle("active", readPunctuation);
-      e.target.textContent = readPunctuation ? "標點讀出：開啟" : "標點讀出：關閉";
     });
 
     document.getElementById("toggleHideBtn").addEventListener("click", e => {
@@ -1022,61 +669,69 @@
       });
     });
 
-    document.getElementById("readAllVocabBtn").addEventListener("click", () => {
-      speakSequence(VOCAB_LIST.map(v => ({ text: v.word, label: "#" + v.no + " " + v.word })));
+    document.getElementById("readAllBtn").addEventListener("click", () => {
+      speakSequence(SA1_WORDS.map(v => ({ text: v.word, label: "#" + v.no + " " + v.word })));
     });
 
-    document.getElementById("checkAllVocabBtn").addEventListener("click", () => {
-      document.querySelectorAll("#vocabGrid .word-card").forEach(card => {
+    document.getElementById("checkAllBtn").addEventListener("click", () => {
+      document.querySelectorAll("#allVocabGrid .word-card").forEach(card => {
         checkWordInput(card.dataset.word, card.querySelector(".spell-input"), card.querySelector(".feedback"));
       });
     });
 
-    document.getElementById("clearVocabBtn").addEventListener("click", () => {
-      document.querySelectorAll("#vocabGrid .spell-input").forEach(i => { i.value = ""; });
-      document.querySelectorAll("#vocabGrid .feedback").forEach(f => {
+    document.getElementById("clearAllBtn").addEventListener("click", () => {
+      document.querySelectorAll("#allVocabGrid .spell-input").forEach(i => { i.value = ""; });
+      document.querySelectorAll("#allVocabGrid .feedback").forEach(f => {
         f.textContent = "";
         f.className = "feedback";
       });
     });
 
-    document.getElementById("readFullParaBtn").addEventListener("click", () => {
-      speakSequence(
-        PARA_SENTENCES.map((s, i) => ({
-          text: s.en,
-          label: "第 " + (i + 1) + " 句",
-          extraOpts: { sentIdx: i }
-        })),
-        0,
-        { isSentence: true }
-      );
+    document.getElementById("readHardBtn").addEventListener("click", () => {
+      const hardList = SA1_WORDS.filter(w => w.hard);
+      speakSequence(hardList.map(v => ({ text: v.word, label: "#" + v.no + " " + v.word })));
     });
 
-    document.getElementById("checkAllParaKwBtn").addEventListener("click", () => {
-      document.querySelectorAll("#paraList .kw-card").forEach(card => {
-        checkWordInput(card.dataset.word, card.querySelector(".kw-input"), card.querySelector(".feedback"));
+    document.getElementById("checkHardBtn").addEventListener("click", () => {
+      document.querySelectorAll("#hardVocabGrid .word-card").forEach(card => {
+        checkWordInput(card.dataset.word, card.querySelector(".spell-input"), card.querySelector(".feedback"));
       });
     });
 
-    document.getElementById("clearParaKwBtn").addEventListener("click", () => {
-      document.querySelectorAll("#paraList .kw-input").forEach(i => { i.value = ""; });
-      document.querySelectorAll("#paraList .feedback").forEach(f => {
+    document.getElementById("clearHardBtn").addEventListener("click", () => {
+      document.querySelectorAll("#hardVocabGrid .spell-input").forEach(i => { i.value = ""; });
+      document.querySelectorAll("#hardVocabGrid .feedback").forEach(f => {
         f.textContent = "";
         f.className = "feedback";
       });
     });
 
-    document.getElementById("toggleParaChiBtn").addEventListener("click", () => {
-      showParaChi = !showParaChi;
-      renderParagraph();
+    document.getElementById("newQuizBtn").addEventListener("click", generateNewQuiz);
+
+    document.getElementById("readQuizBtn").addEventListener("click", () => {
+      speakSequence(quizItems.map((v, idx) => ({ text: v.word, label: "第 " + (idx + 1) + " 題" })));
+    });
+
+    document.getElementById("checkQuizBtn").addEventListener("click", () => {
+      let correct = 0;
+      const cards = document.querySelectorAll("#quizGrid .word-card");
+      cards.forEach(card => {
+        const ok = checkWordInput(card.dataset.word, card.querySelector(".spell-input"), card.querySelector(".feedback"));
+        if (ok) correct += 1;
+        card.querySelectorAll(".word-eng, .syllables, .hint").forEach(el => { el.style.display = ""; });
+      });
+      const scoreBox = document.getElementById("quizScoreBox");
+      scoreBox.style.display = "block";
+      scoreBox.textContent = "模擬默書成績：" + correct + " / " + cards.length + " 題正確（" + (correct * 10) + " 分）";
     });
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.onvoiceschanged = () => pickEnglishVoice();
     }
 
-    renderVocab();
-    renderParagraph();
+    renderAllWords();
+    renderHardWords();
+    generateNewQuiz();
 
     (function() {
       let audioCtx = null;
